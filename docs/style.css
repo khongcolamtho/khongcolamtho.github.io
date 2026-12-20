@@ -411,7 +411,7 @@ a { color: inherit; }
   gap: 28px 22px;
 }
 .luoi-tap .the-tranh,
-.luoi-tap .bia-tam { aspect-ratio: 2 / 3; }
+.luoi-tap .bia-tam { aspect-ratio: 3 / 4; } /* khung dọc 3:4, vừa ảnh bìa */
 .luoi-tap .bia-tam { padding: 20px 16px; }
 .luoi-tap .bia-tam span { font-size: 21px; padding: 12px 2px; }
 .luoi-tap .the-noi-dung { padding: 12px 14px 14px; }
