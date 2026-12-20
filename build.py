@@ -14,6 +14,9 @@ Mỗi bài là một file .md:
     tranh: ten-file.jpg  (trong thư mục tranh/, có thể để trống)
     loi_tua: Đôi dòng   (chỉ hiện ở tản văn, có thể để trống)
     trich: Câu trích    (tùy chọn, hiện trên thẻ khi bài không có tranh)
+
+Ảnh bìa tập thơ: đặt vào thư mục tranh-tap/, tên file là tên tập viết không dấu,
+nối bằng gạch ngang, vd: tranh-tap/goi-cho-ban.jpg
     ---
 
     Nội dung bài. Với thơ, dòng trống = ngắt khổ.
@@ -248,23 +251,39 @@ def main():
     RA.mkdir()
     shutil.copy(GOC / "giao-dien" / "style.css", RA / "style.css")
     shutil.copytree(GOC / "tranh", RA / "tranh")
+    (GOC / "tranh-tap").mkdir(exist_ok=True)
+    shutil.copytree(GOC / "tranh-tap", RA / "tranh-tap")
     (RA / ".nojekyll").touch()
 
     tap = {}
     for b in ds:
         if b["tap"]:
             tap.setdefault(b["tap"], []).append(b)
-    ds_tap = "".join(
-        f'<li><a href="{{goc}}tap/{slug(t)}.html">{e(t)}</a> <span>{len(n)} bài</span></li>'
-        for t, n in tap.items())
-    ds_tap = f'<ul class="ds-tap">{ds_tap}</ul>' if tap else ""
+    # Trang Thơ: chỉ hiện các tập thơ (ảnh bìa + số bài); bấm vào mới thấy bài
+    the_tap = []
+    for t, n in tap.items():
+        bia = next((f for f in sorted((GOC / "tranh-tap").glob(slug(t) + ".*"))
+                    if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")), None)
+        if bia:
+            anh = f'<div class="the-tranh"><img src="tranh-tap/{bia.name}" alt="Bìa tập {e(t)}" loading="lazy"></div>'
+        else:
+            anh = f'<div class="bia-tam"><span>{e(t)}</span></div>'
+        the_tap.append(f"""<a class="the the-tap-tho" href="tap/{slug(t)}.html">
+  {anh}
+  <div class="the-noi-dung">
+    <div class="the-loai">Tập thơ</div>
+    <h2>{e(t)}</h2>
+    <div class="thong-tin">{len(n)} bài</div>
+  </div>
+</a>""")
+    trang_tho = (f'<main class="khung"><h1 class="tieu-de-muc">Thơ</h1>'
+                 f'<div class="luoi">{"".join(the_tap)}</div></main>') if the_tap else trang_luoi([], "Thơ")
 
-    xem_them = '<p class="xem-them"><a href="tho.html">Đọc tất cả thơ →</a></p>'
+    xem_them = '<p class="xem-them"><a href="tho.html">Xem các tập thơ →</a></p>'
     ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them)))
-    for loai, ten in TEN_LOAI.items():
-        nhom = [b for b in ds if b["loai"] == loai]
-        dau = ds_tap.replace("{goc}", "") if loai == "tho" else ""
-        ghi(RA / TRANG_LOAI[loai], khung(ten, trang_luoi(nhom, ten, dau=dau), dang_xem=loai))
+    ghi(RA / "tho.html", khung("Thơ", trang_tho, dang_xem="tho"))
+    ghi(RA / "tan-van.html", khung("Tản văn", trang_luoi([b for b in ds if b["loai"] == "tan-van"], "Tản văn"),
+                                   dang_xem="tan-van"))
 
     chu_de = {}
     for b in ds:
