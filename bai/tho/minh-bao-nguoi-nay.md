@@ -3,8 +3,8 @@ tieu_de: Mình bảo người này
 ngay: 2022-12-25
 tap: Học Người Cách Khóc Bình Yên
 thu_tu: 61
+tranh: /tranh/minh-bao-nguoi-nay-hoan-chinh-2.gif
 ---
-
 Mình học mấy đám cỏ
 Mọc trên mảng bình nguyên
 Dẫu chân người qua lại
