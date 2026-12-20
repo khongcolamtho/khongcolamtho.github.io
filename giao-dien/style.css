@@ -428,3 +428,7 @@ a { color: inherit; }
   .luoi-tap h2 { font-size: 13.5px; }
   .luoi-tap .thong-tin { font-size: 12px; }
 }
+
+/* chặn chữ dài làm thẻ phình ra ngoài khung */
+.the { min-width: 0; overflow: hidden; }
+.the-chu, .the-tranh, .bia-tam { width: 100%; min-width: 0; overflow: hidden; }
