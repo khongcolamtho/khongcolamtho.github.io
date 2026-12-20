@@ -3,8 +3,8 @@ tieu_de: Nếu họ không còn thương em nữa
 ngay: 2025-02-10
 tap: Học Người Cách Khóc Bình Yên
 thu_tu: 62
+tranh: /tranh/11590.jpg
 ---
-
 Nếu họ không còn thương em nữa
 Thôi em đừng dằn vặt thê lương
 Không có đứa trẻ nào chóng lớn
