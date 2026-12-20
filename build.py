@@ -104,7 +104,7 @@ def doc_bai(f):
 
 
 def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
-    menu = [("index.html", "Tất cả", ""), ("tho.html", "Thơ", "tho"), ("tan-van.html", "Tản văn", "tan-van")]
+    menu = [("index.html", "Bài viết mới nhất", ""), ("tho.html", "Thơ", "tho"), ("tan-van.html", "Tản văn", "tan-van")]
     li = "".join(
         f'<li><a href="{goc}{h}"{" class=\"dang-xem\"" if k == dang_xem else ""}>{t}</a></li>'
         for h, t, k in menu
