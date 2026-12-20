@@ -293,7 +293,7 @@ def the(bai, goc=""):
     if bai["chu_de"]:
         tt += " · " + ", ".join(e(c) for c in bai["chu_de"])
     tap = f'<div class="the-tap">Tập <em>{e(bai["tap"])}</em></div>' if bai["tap"] else ""
-    return f"""<a class="the" href="{goc}bai/{bai['slug']}.html">
+    return f"""<a class="the the-{bai['loai']}" href="{goc}bai/{bai['slug']}.html">
   {anh}
   <div class="the-noi-dung">
     <div class="the-loai">{TEN_LOAI[bai['loai']]}</div>

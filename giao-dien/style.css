@@ -41,9 +41,11 @@ a { color: inherit; }
 }
 
 .ten-trang {
-  font-family: var(--tay);
-  font-weight: 600;
+  /* Noteworthy: chữ tay có sẵn trên máy Apple; máy khác dùng chữ tay dự phòng */
+  font-family: "Noteworthy", var(--tay);
+  font-weight: 300;
   font-size: clamp(34px, 6vw, 54px);
+  text-wrap: balance; /* xuống dòng thì hai dòng dài gần bằng nhau */
   line-height: 1.2;
   margin: 0;
 }
@@ -430,3 +432,7 @@ a { color: inherit; }
 /* chặn chữ dài làm thẻ phình ra ngoài khung */
 .the { min-width: 0; overflow: hidden; }
 .the-chu, .the-tranh, .bia-tam { width: 100%; min-width: 0; overflow: hidden; }
+
+/* thẻ tản văn: khung dọc 3:4 (tranh tản văn vẽ theo khổ 3:4) */
+.the-tan-van .the-tranh,
+.the-tan-van .the-chu { aspect-ratio: 3 / 4; }
