@@ -277,7 +277,7 @@ def main():
   </div>
 </a>""")
     trang_tho = (f'<main class="khung"><h1 class="tieu-de-muc">Thơ</h1>'
-                 f'<div class="luoi">{"".join(the_tap)}</div></main>') if the_tap else trang_luoi([], "Thơ")
+                 f'<div class="luoi luoi-tap">{"".join(the_tap)}</div></main>') if the_tap else trang_luoi([], "Thơ")
 
     xem_them = '<p class="xem-them"><a href="tho.html">Xem các tập thơ →</a></p>'
     ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them)))
