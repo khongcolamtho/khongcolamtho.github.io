@@ -436,3 +436,92 @@ a { color: inherit; }
 /* thẻ tản văn: khung dọc 3:4 (tranh tản văn vẽ theo khổ 3:4) */
 .the-tan-van .the-tranh,
 .the-tan-van .the-chu { aspect-ratio: 3 / 4; }
+
+/* ---------- Ô tìm kiếm (góc phải đầu trang) ---------- */
+.dau-trang { position: relative; }
+.tim {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+.tim-nut {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--muc-nhat);
+  cursor: pointer;
+  padding: 0;
+  z-index: 1;
+}
+.tim-o {
+  width: 200px;
+  font: italic 15px/1.4 var(--chu);
+  color: var(--muc);
+  background: rgba(248, 241, 227, .75);
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  padding: 7px 14px 7px 34px;
+  outline: none;
+  transition: width .2s, border-color .2s, background .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tim-o::placeholder { color: var(--muc-nhat); opacity: .75; }
+.tim-o:focus { width: 260px; border-color: var(--son); background: var(--the); }
+.tim-o::-webkit-search-cancel-button { cursor: pointer; }
+
+.tim-kq {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(58, 46, 36, .16);
+}
+.tim-kq li + li { border-top: 1px dashed var(--vien); }
+.tim-kq a {
+  display: block;
+  padding: 9px 16px 10px;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.tim-kq a:hover, .tim-kq a.dang-chon { background: var(--giay-dam); }
+.tim-ten { display: block; font-size: 16px; color: var(--muc); }
+.tim-phu { display: block; font-size: 12.5px; color: var(--muc-nhat); font-style: italic; }
+.tim-doan { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muc-nhat); }
+.tim-kq mark { background: rgba(139, 90, 60, .18); color: inherit; border-radius: 2px; padding: 0 1px; }
+.tim-trong { padding: 10px 16px; font-size: 14px; font-style: italic; color: var(--muc-nhat); }
+
+/* điện thoại: chỉ hiện kính lúp, bấm vào mới mở ô tìm */
+@media (max-width: 720px) {
+  .dau-trang { padding-top: 60px; }
+  .tim { top: 12px; right: 12px; }
+  .tim-nut { position: static; transform: none; }
+  .tim-o { display: none; }
+  .tim.mo {
+    left: 12px;
+  }
+  .tim.mo .tim-nut { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+  .tim.mo .tim-o,
+  .tim.mo .tim-o:focus { display: block; width: 100%; font-size: 16px; }
+  .tim.mo .tim-kq { width: 100%; }
+}

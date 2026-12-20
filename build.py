@@ -35,6 +35,7 @@ GOC = Path(__file__).resolve().parent
 # đổi mỗi khi giao diện đổi, để trình duyệt (nhất là Safari) không dùng bản CSS cũ
 import hashlib
 PHIEN_BAN_CSS = hashlib.md5((GOC / "giao-dien" / "style.css").read_bytes()).hexdigest()[:8]
+PHIEN_BAN_JS = hashlib.md5((GOC / "giao-dien" / "tim-kiem.js").read_bytes()).hexdigest()[:8]
 RA = GOC / "docs"
 
 TEN_TRANG = "Linh tinh nhàu rũ trong lòng"
@@ -247,6 +248,11 @@ def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
 </head>
 <body>
 <header class="dau-trang">
+  <div class="tim" role="search" data-goc="{goc}">
+    <button class="tim-nut" type="button" aria-label="Tìm kiếm" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <input class="tim-o" type="search" placeholder="Tìm bài…" aria-label="Tìm bài theo tên hoặc câu chữ" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tim-kq">
+    <ul class="tim-kq" id="tim-kq" hidden></ul>
+  </div>
   <p class="ten-trang"><a href="{goc}index.html">{e(TEN_TRANG)}</a></p>
   <p class="phu-de">{e(PHU_DE)}</p>
   <ul class="menu">{li}</ul>
@@ -255,6 +261,7 @@ def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
 <footer class="chan-trang">
   mọi bài viết thuộc về tác giả · vui lòng ghi nguồn khi chia sẻ
 </footer>
+<script src="{goc}tim-kiem.js?v={PHIEN_BAN_JS}" defer></script>
 </body>
 </html>
 """
@@ -425,6 +432,7 @@ def main():
         shutil.rmtree(RA)
     RA.mkdir()
     shutil.copy(GOC / "giao-dien" / "style.css", RA / "style.css")
+    shutil.copy(GOC / "giao-dien" / "tim-kiem.js", RA / "tim-kiem.js")
     chep_anh(GOC / "tranh", RA / "tranh")
     chep_anh(GOC / "tranh-tap", RA / "tranh-tap")
     (RA / ".nojekyll").touch()
@@ -481,6 +489,20 @@ def main():
         truoc = ds[i - 1] if i > 0 else None
         sau = ds[i + 1] if i + 1 < len(ds) else None
         ghi(RA / "bai" / f"{b['slug']}.html", trang_bai(b, truoc, sau))
+
+    # chỉ mục cho ô tìm kiếm
+    chi_muc = []
+    for b in ds:
+        if b["loai"] == "tho":
+            noi = " / ".join(l.strip() for l in b["than"].splitlines() if l.strip())
+        else:
+            noi = " ".join(l.strip() for l in b["than"].splitlines() if l.strip())
+        chi_muc.append({
+            "t": b["tieu_de"], "u": f"bai/{b['slug']}.html", "l": TEN_LOAI[b["loai"]],
+            "p": b["tap"] or ", ".join(b["chu_de"]), "n": b["ngay"], "b": noi,
+        })
+    chi_muc = json.loads(unicodedata.normalize("NFC", json.dumps(chi_muc, ensure_ascii=False)))
+    ghi(RA / "tim-kiem.json", json.dumps(chi_muc, ensure_ascii=False, separators=(",", ":")))
 
     print(f"Xong: {len(ds)} bài, {len(tap)} tập thơ, {len(chu_de)} chủ đề → {RA}")
 
