@@ -3,8 +3,8 @@ tieu_de: Có nắng dưới trời
 ngay: 2025-03-15
 tap: Nếu Mà Đời Nhắc Mình Yêu
 thu_tu: 2
+tranh: /tranh/co-nang-duoi-troi-hoan-chinh.jpg
 ---
-
 Buồn hông?
 Lại ghé mình chơi!
 Cầm tay mình dắt qua đồi thiên thanh
