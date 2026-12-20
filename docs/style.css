@@ -106,8 +106,7 @@ a { color: inherit; }
 }
 
 .the {
-  display: flex;
-  flex-direction: column;
+  display: block; /* không dùng flex: Safari để chữ dài kéo phình thẻ */
   text-decoration: none;
   background: var(--the);
   border: 1px solid var(--vien);
@@ -137,8 +136,7 @@ a { color: inherit; }
 /* thẻ không có tranh: trích một câu làm "tranh chữ" */
 .the-chu {
   aspect-ratio: 4 / 5;
-  display: flex;
-  align-items: flex-start;
+  display: block;
   /* padding-top là bội số của 32px để chữ nằm đúng trên dòng kẻ */
   padding: 128px 34px 0 40px;
   border-bottom: 1px solid var(--vien);
@@ -341,7 +339,7 @@ a { color: inherit; }
 
 /* thẻ thơ không tranh: chép vài dòng đầu lên giấy kẻ */
 .the-chu-tho { font-style: normal; font-size: 17px; }
-.the-chu-tho > div { min-width: 0; width: 100%; }
+.the-chu-tho > div { min-width: 0; width: 100%; max-width: 100%; }
 .the-chu-tho span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .the-chu-tho::before { content: none; }
 

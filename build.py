@@ -31,6 +31,9 @@ import unicodedata
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
+# đổi mỗi khi giao diện đổi, để trình duyệt (nhất là Safari) không dùng bản CSS cũ
+import hashlib
+PHIEN_BAN_CSS = hashlib.md5((GOC / "giao-dien" / "style.css").read_bytes()).hexdigest()[:8]
 RA = GOC / "docs"
 
 TEN_TRANG = "Linh tinh nhàu rũ trong lòng"
@@ -117,7 +120,7 @@ def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
 <meta property="og:title" content="{e(tieu_de)}">
 <meta property="og:description" content="{e(mo_ta)}">
 {FONT}
-<link rel="stylesheet" href="{goc}style.css">
+<link rel="stylesheet" href="{goc}style.css?v={PHIEN_BAN_CSS}">
 </head>
 <body>
 <header class="dau-trang">
