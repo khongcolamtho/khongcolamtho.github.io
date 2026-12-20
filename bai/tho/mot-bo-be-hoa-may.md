@@ -3,7 +3,7 @@ tieu_de: Một bờ bể hoa mây
 ngay: 2025-03-24
 tap: Nếu Mà Đời Nhắc Mình Yêu
 thu_tu: 1
-tranh: /tranh/9.jpg
+tranh: /tranh/11.gif
 ---
 Không gì đâu em ngoan!
 Ngủ thêm giấc cho tròn
