@@ -289,7 +289,7 @@ a { color: inherit; }
   text-align: right;
   margin: 40px 0 0;
 }
-.tho + .chu-ky { display: table; margin: 28px auto 0; text-align: right; }
+.tho ~ .chu-ky { display: table; margin: 28px auto 0; text-align: right; }
 
 .chuyen-bai {
   display: flex;
@@ -330,3 +330,51 @@ a { color: inherit; }
   color: var(--muc-nhat);
   margin: 60px 0 100px;
 }
+
+.the-tap {
+  font-size: 14px;
+  color: var(--muc-nhat);
+  margin: 0 0 2px;
+}
+.the-tap em { color: var(--son); }
+.bai-dau .thong-tin a { color: var(--son); text-decoration: none; border-bottom: 1px dotted var(--son); }
+
+/* thẻ thơ không tranh: chép vài dòng đầu lên giấy kẻ */
+.the-chu-tho { font-style: normal; font-size: 17px; }
+.the-chu-tho > div { min-width: 0; width: 100%; }
+.the-chu-tho span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.the-chu-tho::before { content: none; }
+
+.ghi-chu {
+  margin: 36px auto 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muc-nhat);
+}
+
+.ds-tap {
+  list-style: none;
+  padding: 0;
+  margin: 18px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  max-width: 860px;
+}
+.ds-tap li { font-size: 15px; }
+.ds-tap a {
+  text-decoration: none;
+  font-style: italic;
+  color: var(--son);
+  border: 1px solid var(--vien);
+  background: var(--the);
+  padding: 4px 14px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.ds-tap span { font-size: 13px; color: var(--muc-nhat); }
+
+.xem-them { text-align: center; margin: -40px 0 70px; }
+.xem-them a { color: var(--son); text-decoration: none; border-bottom: 1px dotted var(--son); font-style: italic; }

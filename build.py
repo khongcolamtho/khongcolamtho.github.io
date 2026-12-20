@@ -8,6 +8,9 @@ Mỗi bài là một file .md:
     loai: tho            (tho | tan-van)
     ngay: 2026-12-20
     chu_de: Tình cũ     (chỉ dùng cho tản văn; thơ không hiện chủ đề)
+    tap: Tên tập thơ    (chỉ cho thơ; bỏ trống = tập mặc định)
+    thu_tu: 12          (tùy chọn: thứ tự trong tập)
+    ghi_chu: Lấy cảm hứng từ…  (tùy chọn: dòng nhỏ cuối bài)
     tranh: ten-file.jpg  (trong thư mục tranh/, có thể để trống)
     loi_tua: Đôi dòng   (chỉ hiện ở tản văn, có thể để trống)
     trich: Câu trích    (tùy chọn, hiện trên thẻ khi bài không có tranh)
@@ -30,6 +33,7 @@ RA = GOC / "docs"
 TEN_TRANG = "Linh tinh nhàu rũ trong lòng"
 PHU_DE = "Mình là tân. và mình viết"
 CHU_KY = "tân."
+TAP_THO_MAC_DINH = "Bình yên mới khóc cho vừa bão giông"  # mọi bài thơ tự vào tập này
 TEN_LOAI = {"tho": "Thơ", "tan-van": "Tản văn"}
 TRANG_LOAI = {"tho": "tho.html", "tan-van": "tan-van.html"}
 
@@ -75,6 +79,9 @@ def doc_bai(f):
         "loai": meta.get("loai", "tho"),
         "ngay": meta.get("ngay", ""),
         "chu_de": meta.get("chu_de", ""),
+        "tap": meta.get("tap", ""),
+        "thu_tu": int(meta.get("thu_tu") or 0),
+        "ghi_chu": meta.get("ghi_chu", ""),
         "tranh": meta.get("tranh", ""),
         "loi_tua": meta.get("loi_tua", ""),
         "trich": meta.get("trich", ""),
@@ -82,6 +89,9 @@ def doc_bai(f):
     }
     if bai["loai"] == "tho":
         bai["chu_de"] = ""  # thơ chỉ hiện ngày, không hiện chủ đề
+        bai["tap"] = bai["tap"] or TAP_THO_MAC_DINH
+    else:
+        bai["tap"] = ""
     if bai["loai"] not in TEN_LOAI:
         raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'tan-van'")
     return bai
@@ -143,28 +153,35 @@ def the(bai, goc=""):
                f'alt="Tranh minh họa cho {e(bai["tieu_de"])}" loading="lazy"></div>')
         mo = ""  # thơ đã nằm sẵn trong tranh, không cần trích thêm
     else:
-        anh = f'<div class="the-chu">{e(cau_trich(bai))}</div>'
+        if bai["loai"] == "tho":
+            dong = [l for l in bai["than"].splitlines() if l.strip()][:4]
+            dong = "".join(f'<span>{e(l)}</span>' for l in dong)
+            anh = f'<div class="the-chu the-chu-tho"><div>{dong}</div></div>'
+        else:
+            anh = f'<div class="the-chu">{e(cau_trich(bai))}</div>'
         mo = ""
     tt = ngay_viet(bai["ngay"])
     if bai["chu_de"]:
         tt += f" · {e(bai['chu_de'])}"
+    tap = f'<div class="the-tap">Tập <em>{e(bai["tap"])}</em></div>' if bai["tap"] else ""
     return f"""<a class="the" href="{goc}bai/{bai['slug']}.html">
   {anh}
   <div class="the-noi-dung">
     <div class="the-loai">{TEN_LOAI[bai['loai']]}</div>
     <h2>{e(bai['tieu_de'])}</h2>
     {mo}
+    {tap}
     <div class="thong-tin">{tt}</div>
   </div>
 </a>"""
 
 
-def trang_luoi(ds, tieu_de_muc="", goc=""):
-    muc = f'<h1 class="tieu-de-muc">{e(tieu_de_muc)}</h1>' if tieu_de_muc else ""
+def trang_luoi(ds, tieu_de_muc="", goc="", dau="", cuoi=""):
+    muc = (f'<h1 class="tieu-de-muc">{e(tieu_de_muc)}</h1>' if tieu_de_muc else "") + dau
     if not ds:
         return f'<main class="khung">{muc}<p class="trong">Chưa có bài nào ở đây.</p></main>'
     the_ds = "\n".join(the(b, goc) for b in ds)
-    return f'<main class="khung">{muc}<div class="luoi">{the_ds}</div></main>'
+    return f'<main class="khung">{muc}<div class="luoi">{the_ds}</div>{cuoi}</main>'
 
 
 def than_tho(than):
@@ -186,11 +203,15 @@ def trang_bai(bai, truoc, sau):
     tt = ngay_viet(bai["ngay"])
     if bai["chu_de"]:
         tt += f' · <a href="{goc}chu-de/{slug(bai["chu_de"])}.html">{e(bai["chu_de"])}</a>'
+    if bai["tap"]:
+        tt = (f'Trong tập <a href="{goc}tap/{slug(bai["tap"])}.html"><em>{e(bai["tap"])}</em></a>'
+              f'<br>{tt}')
     tranh = ""
     if bai["tranh"]:
         tranh = (f'<figure class="tranh-bai"><img src="{goc}tranh/{e(bai["tranh"])}" '
                  f'alt="Tranh minh họa cho {e(bai["tieu_de"])}"></figure>')
     loi_tua = f'<p class="loi-tua">{e(bai["loi_tua"])}</p>' if bai["loi_tua"] and bai["loai"] != "tho" else ""
+    ghi_chu = f'<p class="ghi-chu">{e(bai["ghi_chu"])}</p>' if bai["ghi_chu"] else ""
     than = than_tho(bai["than"]) if bai["loai"] == "tho" else than_tan_van(bai["than"])
     nav = ""
     if truoc:
@@ -206,6 +227,7 @@ def trang_bai(bai, truoc, sau):
   {tranh}
   {loi_tua}
   {than}
+  {ghi_chu}
   <p class="chu-ky">{e(CHU_KY)}</p>
   <nav class="chuyen-bai">{nav}</nav>
 </article>"""
@@ -228,10 +250,21 @@ def main():
     shutil.copytree(GOC / "tranh", RA / "tranh")
     (RA / ".nojekyll").touch()
 
-    ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds)))
+    tap = {}
+    for b in ds:
+        if b["tap"]:
+            tap.setdefault(b["tap"], []).append(b)
+    ds_tap = "".join(
+        f'<li><a href="{{goc}}tap/{slug(t)}.html">{e(t)}</a> <span>{len(n)} bài</span></li>'
+        for t, n in tap.items())
+    ds_tap = f'<ul class="ds-tap">{ds_tap}</ul>' if tap else ""
+
+    xem_them = '<p class="xem-them"><a href="tho.html">Đọc tất cả thơ →</a></p>'
+    ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them)))
     for loai, ten in TEN_LOAI.items():
         nhom = [b for b in ds if b["loai"] == loai]
-        ghi(RA / TRANG_LOAI[loai], khung(ten, trang_luoi(nhom, ten), dang_xem=loai))
+        dau = ds_tap.replace("{goc}", "") if loai == "tho" else ""
+        ghi(RA / TRANG_LOAI[loai], khung(ten, trang_luoi(nhom, ten, dau=dau), dang_xem=loai))
 
     chu_de = {}
     for b in ds:
@@ -241,12 +274,17 @@ def main():
         ghi(RA / "chu-de" / f"{slug(ten)}.html",
             khung(ten, trang_luoi(nhom, f"Chủ đề: {ten}", "../"), "../"))
 
+    for ten, nhom in tap.items():
+        nhom = sorted(nhom, key=lambda b: (b["thu_tu"] or 10**6, b["ngay"]))
+        ghi(RA / "tap" / f"{slug(ten)}.html",
+            khung(ten, trang_luoi(nhom, f"Tập thơ · {ten}", "../"), "../", "tho"))
+
     for i, b in enumerate(ds):
         truoc = ds[i - 1] if i > 0 else None
         sau = ds[i + 1] if i + 1 < len(ds) else None
         ghi(RA / "bai" / f"{b['slug']}.html", trang_bai(b, truoc, sau))
 
-    print(f"Xong: {len(ds)} bài, {len(chu_de)} chủ đề → {RA}")
+    print(f"Xong: {len(ds)} bài, {len(tap)} tập thơ, {len(chu_de)} chủ đề → {RA}")
 
 
 if __name__ == "__main__":
