@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Tạo trang web "Linh tinh nhàu rũ trong lòng" từ các file trong thư mục bai/.
+
+Mỗi bài là một file .md:
+
+    ---
+    tieu_de: Tên bài
+    loai: tho            (tho | tan-van)
+    ngay: 2026-12-20
+    chu_de: Tình cũ     (chỉ dùng cho tản văn; thơ không hiện chủ đề)
+    tranh: ten-file.jpg  (trong thư mục tranh/, có thể để trống)
+    loi_tua: Đôi dòng   (chỉ hiện ở tản văn, có thể để trống)
+    trich: Câu trích    (tùy chọn, hiện trên thẻ khi bài không có tranh)
+    ---
+
+    Nội dung bài. Với thơ, dòng trống = ngắt khổ.
+
+Chạy:  python3 build.py      → trang web nằm trong thư mục docs/
+"""
+
+import html
+import re
+import shutil
+import unicodedata
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parent
+RA = GOC / "docs"
+
+TEN_TRANG = "Linh tinh nhàu rũ trong lòng"
+PHU_DE = "Mình là tân. và mình viết"
+CHU_KY = "tân."
+TEN_LOAI = {"tho": "Thơ", "tan-van": "Tản văn"}
+TRANG_LOAI = {"tho": "tho.html", "tan-van": "tan-van.html"}
+
+FONT = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    '<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600'
+    '&family=Lora:ital,wght@0,400;0,600;1,400&subset=vietnamese&display=swap" rel="stylesheet">'
+)
+
+
+def e(s):
+    return html.escape(s or "", quote=True)
+
+
+def slug(s):
+    s = s.replace("đ", "d").replace("Đ", "D")
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def ngay_viet(iso):
+    if not iso:
+        return ""
+    y, m, d = iso.split("-")
+    return f"{int(d)} tháng {int(m)}, {y}"
+
+
+def doc_bai(f):
+    raw = f.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+    if not m:
+        raise SystemExit(f"Thiếu phần --- đầu bài trong {f.name}")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    bai = {
+        "slug": f.stem,
+        "tieu_de": meta.get("tieu_de", f.stem),
+        "loai": meta.get("loai", "tho"),
+        "ngay": meta.get("ngay", ""),
+        "chu_de": meta.get("chu_de", ""),
+        "tranh": meta.get("tranh", ""),
+        "loi_tua": meta.get("loi_tua", ""),
+        "trich": meta.get("trich", ""),
+        "than": m.group(2).strip("\n"),
+    }
+    if bai["loai"] == "tho":
+        bai["chu_de"] = ""  # thơ chỉ hiện ngày, không hiện chủ đề
+    if bai["loai"] not in TEN_LOAI:
+        raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'tan-van'")
+    return bai
+
+
+def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
+    menu = [("index.html", "Tất cả", ""), ("tho.html", "Thơ", "tho"), ("tan-van.html", "Tản văn", "tan-van")]
+    li = "".join(
+        f'<li><a href="{goc}{h}"{" class=\"dang-xem\"" if k == dang_xem else ""}>{t}</a></li>'
+        for h, t, k in menu
+    )
+    tab = TEN_TRANG if tieu_de == TEN_TRANG else f"{tieu_de} · {TEN_TRANG}"
+    return f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(tab)}</title>
+<meta name="description" content="{e(mo_ta or 'Thơ và tản văn của tân.')}">
+<meta property="og:title" content="{e(tieu_de)}">
+<meta property="og:description" content="{e(mo_ta)}">
+{FONT}
+<link rel="stylesheet" href="{goc}style.css">
+</head>
+<body>
+<header class="dau-trang">
+  <p class="ten-trang"><a href="{goc}index.html">{e(TEN_TRANG)}</a></p>
+  <p class="phu-de">{e(PHU_DE)}</p>
+  <ul class="menu">{li}</ul>
+</header>
+{noi_dung}
+<footer class="chan-trang">
+  mọi bài viết thuộc về tác giả · vui lòng ghi nguồn khi chia sẻ
+</footer>
+</body>
+</html>
+"""
+
+
+def mo_dau(bai):
+    if bai["loai"] == "tho":
+        dong = [l for l in bai["than"].splitlines() if l.strip()][:3]
+        return "\n".join(dong) + "\n…"
+    chu = bai["than"].split()
+    return " ".join(chu[:32]) + ("…" if len(chu) > 32 else "")
+
+
+def cau_trich(bai):
+    if bai["trich"]:
+        return bai["trich"]
+    doan = bai["than"].strip().splitlines()[0]
+    m = re.match(r"(.+?[.!?…])(\s|$)", doan)
+    return m.group(1) if m else doan
+
+
+def the(bai, goc=""):
+    if bai["tranh"]:
+        anh = (f'<div class="the-tranh"><img src="{goc}tranh/{e(bai["tranh"])}" '
+               f'alt="Tranh minh họa cho {e(bai["tieu_de"])}" loading="lazy"></div>')
+        mo = f'<p class="the-mo-dau">{e(mo_dau(bai))}</p>'
+    else:
+        anh = f'<div class="the-chu">{e(cau_trich(bai))}</div>'
+        mo = ""
+    tt = ngay_viet(bai["ngay"])
+    if bai["chu_de"]:
+        tt += f" · {e(bai['chu_de'])}"
+    return f"""<a class="the" href="{goc}bai/{bai['slug']}.html">
+  {anh}
+  <div class="the-noi-dung">
+    <div class="the-loai">{TEN_LOAI[bai['loai']]}</div>
+    <h2>{e(bai['tieu_de'])}</h2>
+    {mo}
+    <div class="thong-tin">{tt}</div>
+  </div>
+</a>"""
+
+
+def trang_luoi(ds, tieu_de_muc="", goc=""):
+    muc = f'<h1 class="tieu-de-muc">{e(tieu_de_muc)}</h1>' if tieu_de_muc else ""
+    if not ds:
+        return f'<main class="khung">{muc}<p class="trong">Chưa có bài nào ở đây.</p></main>'
+    the_ds = "\n".join(the(b, goc) for b in ds)
+    return f'<main class="khung">{muc}<div class="luoi">{the_ds}</div></main>'
+
+
+def than_tho(than):
+    kho = re.split(r"\n\s*\n", than.strip("\n"))
+    out = []
+    for k in kho:
+        dong = "".join(f'<span class="dong">{e(l.rstrip())}</span>' for l in k.splitlines())
+        out.append(f'<p class="kho">{dong}</p>')
+    return f'<div class="tho">{"".join(out)}</div>'
+
+
+def than_tan_van(than):
+    doan = [d.strip() for d in than.splitlines() if d.strip()]
+    return '<div class="tan-van">' + "".join(f"<p>{e(d)}</p>" for d in doan) + "</div>"
+
+
+def trang_bai(bai, truoc, sau):
+    goc = "../"
+    tt = ngay_viet(bai["ngay"])
+    if bai["chu_de"]:
+        tt += f' · <a href="{goc}chu-de/{slug(bai["chu_de"])}.html">{e(bai["chu_de"])}</a>'
+    tranh = ""
+    if bai["tranh"]:
+        tranh = (f'<figure class="tranh-bai"><img src="{goc}tranh/{e(bai["tranh"])}" '
+                 f'alt="Tranh minh họa cho {e(bai["tieu_de"])}"></figure>')
+    loi_tua = f'<p class="loi-tua">{e(bai["loi_tua"])}</p>' if bai["loi_tua"] and bai["loai"] != "tho" else ""
+    than = than_tho(bai["than"]) if bai["loai"] == "tho" else than_tan_van(bai["than"])
+    nav = ""
+    if truoc:
+        nav += f'<a class="truoc" href="{truoc["slug"]}.html"><small>← Bài mới hơn</small>{e(truoc["tieu_de"])}</a>'
+    if sau:
+        nav += f'<a class="sau" href="{sau["slug"]}.html"><small>Bài cũ hơn →</small>{e(sau["tieu_de"])}</a>'
+    noi_dung = f"""<article class="bai">
+  <div class="bai-dau">
+    <div class="the-loai">{TEN_LOAI[bai['loai']]}</div>
+    <h1>{e(bai['tieu_de'])}</h1>
+    <div class="thong-tin">{tt}</div>
+  </div>
+  {tranh}
+  {loi_tua}
+  {than}
+  <p class="chu-ky">{e(CHU_KY)}</p>
+  <nav class="chuyen-bai">{nav}</nav>
+</article>"""
+    return khung(bai["tieu_de"], noi_dung, goc, bai["loai"], mo_dau(bai).replace("\n", " / "))
+
+
+def ghi(duong_dan, noi_dung):
+    duong_dan.parent.mkdir(parents=True, exist_ok=True)
+    duong_dan.write_text(noi_dung, encoding="utf-8")
+
+
+def main():
+    ds = [doc_bai(f) for f in sorted((GOC / "bai").glob("*.md"))]
+    ds.sort(key=lambda b: (b["ngay"], b["slug"]), reverse=True)
+
+    if RA.exists():
+        shutil.rmtree(RA)
+    RA.mkdir()
+    shutil.copy(GOC / "giao-dien" / "style.css", RA / "style.css")
+    shutil.copytree(GOC / "tranh", RA / "tranh")
+    (RA / ".nojekyll").touch()
+
+    ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds)))
+    for loai, ten in TEN_LOAI.items():
+        nhom = [b for b in ds if b["loai"] == loai]
+        ghi(RA / TRANG_LOAI[loai], khung(ten, trang_luoi(nhom, ten), dang_xem=loai))
+
+    chu_de = {}
+    for b in ds:
+        if b["chu_de"]:
+            chu_de.setdefault(b["chu_de"], []).append(b)
+    for ten, nhom in chu_de.items():
+        ghi(RA / "chu-de" / f"{slug(ten)}.html",
+            khung(ten, trang_luoi(nhom, f"Chủ đề: {ten}", "../"), "../"))
+
+    for i, b in enumerate(ds):
+        truoc = ds[i - 1] if i > 0 else None
+        sau = ds[i + 1] if i + 1 < len(ds) else None
+        ghi(RA / "bai" / f"{b['slug']}.html", trang_bai(b, truoc, sau))
+
+    print(f"Xong: {len(ds)} bài, {len(chu_de)} chủ đề → {RA}")
+
+
+if __name__ == "__main__":
+    main()
