@@ -141,7 +141,7 @@ def the(bai, goc=""):
     if bai["tranh"]:
         anh = (f'<div class="the-tranh"><img src="{goc}tranh/{e(bai["tranh"])}" '
                f'alt="Tranh minh họa cho {e(bai["tieu_de"])}" loading="lazy"></div>')
-        mo = f'<p class="the-mo-dau">{e(mo_dau(bai))}</p>'
+        mo = ""  # thơ đã nằm sẵn trong tranh, không cần trích thêm
     else:
         anh = f'<div class="the-chu">{e(cau_trich(bai))}</div>'
         mo = ""
