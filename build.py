@@ -11,7 +11,8 @@ Bài thơ nằm trong bai/tho/, tản văn trong bai/tan-van/. Mỗi bài là m�
     thu_tu: 12          (tùy chọn: thứ tự trong tập)
     chu_de: [Quê, Tết]  (chỉ cho tản văn; một hoặc nhiều chủ đề)
     ghi_chu: Lấy cảm hứng từ…  (tùy chọn: dòng nhỏ cuối bài)
-    tranh: /tranh/ten-file.jpg  (có thể để trống)
+    tranh: /tranh/ten-file.jpg  (ảnh hoặc GIF, có thể để trống)
+    video: /tranh/ten-file.mp4  (tùy chọn: video ngắn hiện thay tranh)
     loi_tua: Đôi dòng   (chỉ hiện ở tản văn)
     trich: Câu trích    (tản văn: hiện trên thẻ khi bài không có tranh)
     ---
@@ -211,6 +212,7 @@ def doc_bai(f):
         "thu_tu": int(meta.get("thu_tu") or 0),
         "ghi_chu": chuoi(meta.get("ghi_chu")),
         "tranh": ten_anh(meta.get("tranh")),
+        "video": ten_anh(meta.get("video")),
         "loi_tua": chuoi(meta.get("loi_tua")),
         "trich": chuoi(meta.get("trich")),
         "than": m.group(2).strip("\n"),
@@ -283,10 +285,26 @@ def cau_trich(bai):
     return m.group(1) if m else doan
 
 
+VIDEO = (".mp4", ".webm", ".mov", ".m4v")
+
+
+def hinh(thu_muc, anh, video, mo_ta, goc="", day_du=False):
+    """Thẻ <img> cho ảnh/GIF, hoặc <video> tự chạy, không tiếng, lặp lại như GIF.
+    day_du=True (trang bài): video có thêm nút điều khiển để bật tiếng."""
+    if video and video.lower().endswith(VIDEO):
+        cho = f' poster="{goc}{thu_muc}/{e(anh)}"' if anh else ""
+        nut = " controls" if day_du else ""
+        return (f'<video src="{goc}{thu_muc}/{e(video)}"{cho} autoplay muted loop playsinline '
+                f'preload="metadata"{nut} aria-label="{e(mo_ta)}"></video>')
+    lazy = "" if day_du else ' loading="lazy"'
+    return f'<img src="{goc}{thu_muc}/{e(anh)}" alt="{e(mo_ta)}"{lazy}>'
+
+
 def the(bai, goc=""):
-    if bai["tranh"]:
-        anh = (f'<div class="the-tranh"><img src="{goc}tranh/{e(bai["tranh"])}" '
-               f'alt="Tranh minh họa cho {e(bai["tieu_de"])}" loading="lazy"></div>')
+    if bai["tranh"] or bai["video"]:
+        anh = ('<div class="the-tranh">'
+               + hinh("tranh", bai["tranh"], bai["video"], f"Tranh minh họa cho {bai['tieu_de']}", goc)
+               + "</div>")
         mo = ""  # thơ đã nằm sẵn trong tranh, không cần trích thêm
     else:
         if bai["loai"] == "tho":
@@ -343,9 +361,10 @@ def trang_bai(bai, truoc, sau):
         tt = (f'Trong tập <a href="{goc}tap/{slug(bai["tap"])}.html"><em>{e(bai["tap"])}</em></a>'
               f'<br>{tt}')
     tranh = ""
-    if bai["tranh"]:
-        tranh = (f'<figure class="tranh-bai"><img src="{goc}tranh/{e(bai["tranh"])}" '
-                 f'alt="Tranh minh họa cho {e(bai["tieu_de"])}"></figure>')
+    if bai["tranh"] or bai["video"]:
+        tranh = ('<figure class="tranh-bai">'
+                 + hinh("tranh", bai["tranh"], bai["video"], f"Tranh minh họa cho {bai['tieu_de']}", goc, True)
+                 + "</figure>")
     loi_tua = f'<p class="loi-tua">{e(bai["loi_tua"])}</p>' if bai["loi_tua"] and bai["loai"] != "tho" else ""
     ghi_chu = f'<p class="ghi-chu">{e(bai["ghi_chu"])}</p>' if bai["ghi_chu"] else ""
     than = than_tho(bai["than"]) if bai["loai"] == "tho" else than_tan_van(bai["than"])
@@ -414,7 +433,7 @@ def doc_ds_tap():
     if not f.exists():
         return []
     ds = doc_yaml(f.read_text(encoding="utf-8")) or []
-    return [{"ten": chuoi(t.get("ten")), "bia": ten_anh(t.get("bia"))}
+    return [{"ten": chuoi(t.get("ten")), "bia": ten_anh(t.get("bia")), "video": ten_anh(t.get("video"))}
             for t in ds if isinstance(t, dict) and chuoi(t.get("ten"))]
 
 
@@ -444,6 +463,7 @@ def main():
             tap.setdefault(b["tap"], []).append(b)
     tap = {t: n for t, n in tap.items() if n}  # tập chưa có bài thì chưa hiện
     bia_tap = {t["ten"]: t["bia"] for t in ds_tap if t["bia"]}
+    video_tap = {t["ten"]: t["video"] for t in ds_tap if t["video"]}
     # Trang Thơ: chỉ hiện các tập thơ (ảnh bìa + số bài); bấm vào mới thấy bài
     the_tap = []
     for t, n in tap.items():
@@ -451,8 +471,11 @@ def main():
         if not (bia and (GOC / "tranh-tap" / bia).exists()):
             bia = next((f.name for f in sorted((GOC / "tranh-tap").glob(slug(t) + ".*"))
                         if f.suffix.lower() in ANH), None)
-        if bia:
-            anh = f'<div class="the-tranh"><img src="tranh-tap/{e(bia)}" alt="Bìa tập {e(t)}" loading="lazy"></div>'
+        vid = video_tap.get(t, "")
+        if not (GOC / "tranh-tap" / vid).is_file():
+            vid = ""
+        if bia or vid:
+            anh = f'<div class="the-tranh">{hinh("tranh-tap", bia or "", vid, f"Bìa tập {t}")}</div>'
         else:
             anh = f'<div class="bia-tam"><span>{e(t)}</span></div>'
         the_tap.append(f"""<a class="the the-tap-tho" href="tap/{slug(t)}.html">

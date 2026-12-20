@@ -6,16 +6,16 @@ media:
     label: Tranh minh họa
     input: tranh
     output: /tranh
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, gif, mp4, webm, mov]
     rename: safe
-    maxsize: 20MB
+    maxsize: 40MB
   - name: bia
     label: Bìa tập thơ
     input: tranh-tap
     output: /tranh-tap
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, gif, mp4, webm, mov]
     rename: safe
-    maxsize: 20MB
+    maxsize: 40MB
 
 content:
   - name: tho
@@ -65,10 +65,18 @@ content:
           min: 1
       - name: tranh
         label: Tranh minh họa
-        description: Tranh đã chèn chữ, khổ dọc 9:16. Ảnh lớn sẽ tự được thu nhỏ khi đăng.
+        description: Ảnh hoặc GIF, khổ dọc 9:16. Ảnh lớn sẽ tự được thu nhỏ khi đăng (GIF giữ nguyên).
         type: image
         options:
           media: tranh
+          extensions: [jpg, jpeg, png, webp, gif]
+      - name: video
+        label: Video ngắn
+        description: Tùy chọn, MP4 (tốt nhất), WebM hoặc MOV, nên dưới 20 MB. Có video thì video hiện thay tranh, tranh dùng làm hình chờ lúc video đang tải.
+        type: file
+        options:
+          media: tranh
+          extensions: [mp4, webm, mov]
       - name: ghi_chu
         label: Ghi chú cuối bài
         type: string
@@ -115,9 +123,18 @@ content:
         list: true
       - name: tranh
         label: Tranh minh họa
+        description: Ảnh hoặc GIF, khổ dọc 3:4. Ảnh lớn sẽ tự được thu nhỏ khi đăng (GIF giữ nguyên).
         type: image
         options:
           media: tranh
+          extensions: [jpg, jpeg, png, webp, gif]
+      - name: video
+        label: Video ngắn
+        description: Tùy chọn, MP4 (tốt nhất), WebM hoặc MOV, nên dưới 20 MB. Có video thì video hiện thay tranh, tranh dùng làm hình chờ lúc video đang tải.
+        type: file
+        options:
+          media: tranh
+          extensions: [mp4, webm, mov]
       - name: loi_tua
         label: Lời tựa
         type: text
@@ -147,10 +164,18 @@ content:
         required: true
       - name: bia
         label: Ảnh bìa
-        description: Khổ dọc 3:4.
+        description: Ảnh hoặc GIF, khổ dọc 3:4.
         type: image
         options:
           media: bia
+          extensions: [jpg, jpeg, png, webp, gif]
+      - name: video
+        label: Video bìa
+        description: Tùy chọn, MP4/WebM/MOV khổ 3:4. Có video thì video hiện thay ảnh bìa.
+        type: file
+        options:
+          media: bia
+          extensions: [mp4, webm, mov]
 
 settings:
   content:
