@@ -1,0 +1,157 @@
+# Cấu hình trang chỉnh sửa Pages CMS (https://app.pagescms.org)
+# Mỗi lần lưu trong trang chỉnh sửa, GitHub tự build lại trang web (xem .github/workflows/).
+
+media:
+  - name: tranh
+    label: Tranh minh họa
+    input: tranh
+    output: /tranh
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+  - name: bia
+    label: Bìa tập thơ
+    input: tranh-tap
+    output: /tranh-tap
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: tho
+    label: Thơ
+    type: collection
+    path: bai/tho
+    format: yaml-frontmatter
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    create:
+      label: Viết bài thơ mới
+    view:
+      primary: tieu_de
+      fields: [tieu_de, ngay, tap]
+      sort: [ngay, tieu_de, thu_tu]
+      search: [tieu_de]
+      default:
+        sort: ngay
+        order: desc
+    fields:
+      - name: tieu_de
+        label: Tên bài
+        type: string
+        required: true
+      - name: ngay
+        label: Ngày
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: tap
+        label: Tập thơ
+        type: reference
+        default: Bình yên mới khóc cho vừa bão giông
+        options:
+          collection: tap-tho
+          value: "{ten}"
+          label: "{ten}"
+          search: ten
+      - name: thu_tu
+        label: Thứ tự trong tập
+        description: Để trống thì bài xếp theo ngày, sau các bài có số.
+        type: number
+        options:
+          min: 1
+      - name: tranh
+        label: Tranh minh họa
+        description: Tranh đã chèn chữ, khổ dọc 9:16. Ảnh lớn sẽ tự được thu nhỏ khi đăng.
+        type: image
+        options:
+          media: tranh
+      - name: ghi_chu
+        label: Ghi chú cuối bài
+        type: string
+      - name: body
+        label: Bài thơ
+        description: Mỗi câu một dòng. Để một dòng trống giữa hai khổ.
+        type: text
+        required: true
+
+  - name: tan-van
+    label: Tản văn
+    type: collection
+    path: bai/tan-van
+    format: yaml-frontmatter
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    create:
+      label: Viết tản văn mới
+    view:
+      primary: tieu_de
+      fields: [tieu_de, ngay, chu_de]
+      sort: [ngay, tieu_de]
+      search: [tieu_de]
+      default:
+        sort: ngay
+        order: desc
+    fields:
+      - name: tieu_de
+        label: Tên bài
+        type: string
+        required: true
+      - name: ngay
+        label: Ngày
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: chu_de
+        label: Chủ đề
+        description: Mỗi chủ đề có một trang riêng gom các bài cùng chủ đề.
+        type: string
+        list: true
+      - name: tranh
+        label: Tranh minh họa
+        type: image
+        options:
+          media: tranh
+      - name: loi_tua
+        label: Lời tựa
+        type: text
+      - name: trich
+        label: Câu trích trên thẻ
+        description: Hiện trên thẻ bài khi không có tranh. Để trống thì lấy câu đầu tiên.
+        type: string
+      - name: ghi_chu
+        label: Ghi chú cuối bài
+        type: string
+      - name: body
+        label: Bài viết
+        description: Mỗi đoạn một dòng.
+        type: text
+        required: true
+
+  - name: tap-tho
+    label: Tập thơ
+    type: file
+    path: tap-tho.yml
+    list: true
+    fields:
+      - name: ten
+        label: Tên tập
+        description: Đổi tên tập thì nhớ chọn lại tập cho các bài trong đó.
+        type: string
+        required: true
+      - name: bia
+        label: Ảnh bìa
+        description: Khổ dọc 3:4.
+        type: image
+        options:
+          media: bia
+
+settings:
+  content:
+    merge: true

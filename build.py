@@ -1,30 +1,31 @@
 #!/usr/bin/env python3
-"""Tạo trang web "Linh tinh nhàu rũ trong lòng" từ các file trong thư mục bai/.
+"""Tạo trang web "Linh tinh nhàu rũ trong lòng".
 
-Mỗi bài là một file .md:
+Bài thơ nằm trong bai/tho/, tản văn trong bai/tan-van/. Mỗi bài là một file .md
+(có thể sửa trực tiếp hoặc qua trang chỉnh sửa Pages CMS, cấu hình ở .pages.yml):
 
     ---
     tieu_de: Tên bài
-    loai: tho            (tho | tan-van)
     ngay: 2026-12-20
-    chu_de: Tình cũ     (chỉ dùng cho tản văn; thơ không hiện chủ đề)
     tap: Tên tập thơ    (chỉ cho thơ; bỏ trống = tập mặc định)
     thu_tu: 12          (tùy chọn: thứ tự trong tập)
+    chu_de: [Quê, Tết]  (chỉ cho tản văn; một hoặc nhiều chủ đề)
     ghi_chu: Lấy cảm hứng từ…  (tùy chọn: dòng nhỏ cuối bài)
-    tranh: ten-file.jpg  (trong thư mục tranh/, có thể để trống)
-    loi_tua: Đôi dòng   (chỉ hiện ở tản văn, có thể để trống)
-    trich: Câu trích    (tùy chọn, hiện trên thẻ khi bài không có tranh)
-
-Ảnh bìa tập thơ: đặt vào thư mục tranh-tap/, tên file là tên tập viết không dấu,
-nối bằng gạch ngang, vd: tranh-tap/goi-cho-ban.jpg
+    tranh: /tranh/ten-file.jpg  (có thể để trống)
+    loi_tua: Đôi dòng   (chỉ hiện ở tản văn)
+    trich: Câu trích    (tản văn: hiện trên thẻ khi bài không có tranh)
     ---
 
     Nội dung bài. Với thơ, dòng trống = ngắt khổ.
+
+Danh sách tập thơ (tên, ảnh bìa, thứ tự hiện) nằm trong tap-tho.yml.
+Ảnh lớn được tự thu nhỏ khi build (cần Pillow; không có thì chép nguyên).
 
 Chạy:  python3 build.py      → trang web nằm trong thư mục docs/
 """
 
 import html
+import json
 import re
 import shutil
 import unicodedata
@@ -63,43 +64,165 @@ def slug(s):
 
 
 def ngay_viet(iso):
-    if not iso:
+    if not iso or iso.count("-") != 2:
         return ""
     y, m, d = iso.split("-")
     return f"{int(d)} tháng {int(m)}, {y}"
 
 
+def _vo_huong(v):
+    """Một giá trị trên một dòng: bỏ ngoặc, hiểu số; rỗng/null → ''."""
+    v = v.strip()
+    if v[:1] in ("'", '"') and v[-1:] != v[:1]:
+        v = re.sub(r"\s+#.*$", "", v)
+    if v in ("", "~", "null", "Null", "NULL"):
+        return ""
+    if len(v) >= 2 and v[0] == v[-1] == "'":
+        return v[1:-1].replace("''", "'")
+    if len(v) >= 2 and v[0] == v[-1] == '"':
+        return json.loads(v)
+    if v.startswith("[") and v.endswith("]"):
+        phan = re.findall(r"'(?:[^']|'')*'|\"(?:[^\"\\\\]|\\\\.)*\"|[^,]+", v[1:-1])
+        return [_vo_huong(x) for x in phan if x.strip()]
+    if re.fullmatch(r"-?\d+", v):
+        return int(v)
+    return re.sub(r"\s+#.*$", "", v)
+
+
+def _thut(l):
+    return len(l) - len(l.lstrip(" "))
+
+
+def _yaml_nho(text):
+    """Đọc phần YAML đơn giản trang này dùng, khi máy không có PyYAML:
+    khóa: giá trị, chuỗi có ngoặc, khối | và >, danh sách '- …',
+    và danh sách các mục nhiều khóa (như tap-tho.yml)."""
+    L = [l.rstrip() for l in text.replace("\t", "  ").splitlines()]
+    L = [l if not l.lstrip().startswith("#") else "" for l in L]
+    n = len(L)
+
+    def bo_trong(i):
+        while i < n and not L[i].strip():
+            i += 1
+        return i
+
+    def khoi_chu(i, cha, kieu):
+        # khối | hoặc >: lấy mọi dòng thụt sâu hơn khóa cha (kể cả dòng trống)
+        dong, j = [], i
+        while j < n and (not L[j].strip() or _thut(L[j]) > cha):
+            dong.append(L[j]); j += 1
+        while dong and not dong[-1].strip():
+            dong.pop()
+        lui = min((_thut(x) for x in dong if x.strip()), default=0)
+        dong = [x[lui:] for x in dong]
+        if kieu.startswith(">"):
+            gt, doan = [], []
+            for x in dong:
+                if x.strip():
+                    doan.append(x)
+                else:
+                    gt.append(" ".join(doan)); doan = []
+            gt.append(" ".join(doan))
+            chu = "\n".join(gt)
+        else:
+            chu = "\n".join(dong)
+        return (chu if kieu.endswith("-") else chu + "\n"), j
+
+    def ban_do(i, thut):
+        kq = {}
+        i = bo_trong(i)
+        while i < n and _thut(L[i]) == thut and not L[i].lstrip().startswith("- "):
+            k, _, v = L[i].strip().partition(":")
+            k, v = k.strip().strip("'\""), v.strip()
+            i += 1
+            if v[:1] in ("|", ">"):
+                kq[k], i = khoi_chu(i, thut, v)
+            elif v == "":
+                j = bo_trong(i)
+                if j < n and L[j].lstrip().startswith("- ") and _thut(L[j]) >= thut:
+                    kq[k], i = danh_sach(j, _thut(L[j]))
+                else:
+                    kq[k] = ""
+            else:
+                kq[k] = _vo_huong(v)
+            i = bo_trong(i)
+        return kq, i
+
+    def danh_sach(i, thut):
+        ds = []
+        while i < n and _thut(L[i]) == thut and L[i].lstrip().startswith("- "):
+            sau = L[i].lstrip()[2:]
+            if re.match(r"[^'\"\[][^:]*:(\s|$)", sau):
+                # mục nhiều khóa: coi phần sau '- ' như dòng đầu của một bản đồ
+                L[i] = " " * (thut + 2) + sau
+                muc, i = ban_do(i, thut + 2)
+                ds.append(muc)
+            else:
+                ds.append(_vo_huong(sau)); i += 1
+            i = bo_trong(i)
+        return ds, i
+
+    i = bo_trong(0)
+    if i < n and L[i].lstrip().startswith("- "):
+        return danh_sach(i, _thut(L[i]))[0]
+    return ban_do(i, _thut(L[i]) if i < n else 0)[0]
+
+
+try:
+    import yaml as _pyyaml
+
+    def doc_yaml(text):
+        return _pyyaml.safe_load(text) or {}
+except ImportError:
+    doc_yaml = _yaml_nho
+
+
+def chuoi(v):
+    if v is None:
+        return ""
+    if isinstance(v, (list, tuple)):
+        return ", ".join(chuoi(x) for x in v)
+    return str(v).strip()
+
+
+def ten_anh(v):
+    """'/tranh/a.jpg', 'tranh/a.jpg' hay 'a.jpg' → 'a.jpg'."""
+    return chuoi(v).rsplit("/", 1)[-1]
+
+
 def doc_bai(f):
-    raw = f.read_text(encoding="utf-8")
-    m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+    raw = f.read_text(encoding="utf-8").replace("\r\n", "\n")
+    m = re.match(r"---\n(.*?)\n?---\n?(.*)", raw, re.S)
     if not m:
         raise SystemExit(f"Thiếu phần --- đầu bài trong {f.name}")
-    meta = {}
-    for line in m.group(1).splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
+    meta = doc_yaml(m.group(1)) or {}
+    loai = f.parent.name if f.parent.name in TEN_LOAI else chuoi(meta.get("loai")) or "tho"
+    cd = meta.get("chu_de") or []
+    if isinstance(cd, str):
+        cd = [x for x in (y.strip() for y in cd.split(",")) if x]
     bai = {
         "slug": f.stem,
-        "tieu_de": meta.get("tieu_de", f.stem),
-        "loai": meta.get("loai", "tho"),
-        "ngay": meta.get("ngay", ""),
-        "chu_de": meta.get("chu_de", ""),
-        "tap": meta.get("tap", ""),
+        "tieu_de": chuoi(meta.get("tieu_de")) or f.stem,
+        "loai": loai,
+        "ngay": chuoi(meta.get("ngay"))[:10],
+        "chu_de": [chuoi(x) for x in cd if chuoi(x)],
+        "tap": chuoi(meta.get("tap")),
         "thu_tu": int(meta.get("thu_tu") or 0),
-        "ghi_chu": meta.get("ghi_chu", ""),
-        "tranh": meta.get("tranh", ""),
-        "loi_tua": meta.get("loi_tua", ""),
-        "trich": meta.get("trich", ""),
+        "ghi_chu": chuoi(meta.get("ghi_chu")),
+        "tranh": ten_anh(meta.get("tranh")),
+        "loi_tua": chuoi(meta.get("loi_tua")),
+        "trich": chuoi(meta.get("trich")),
         "than": m.group(2).strip("\n"),
     }
+    if bai["loai"] not in TEN_LOAI:
+        raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'tan-van'")
     if bai["loai"] == "tho":
-        bai["chu_de"] = ""  # thơ chỉ hiện ngày, không hiện chủ đề
+        bai["chu_de"] = []  # thơ chỉ hiện ngày, không hiện chủ đề
         bai["tap"] = bai["tap"] or TAP_THO_MAC_DINH
     else:
         bai["tap"] = ""
-    if bai["loai"] not in TEN_LOAI:
-        raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'tan-van'")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", bai["ngay"]):
+        bai["ngay"] = ""
     return bai
 
 
@@ -168,7 +291,7 @@ def the(bai, goc=""):
         mo = ""
     tt = ngay_viet(bai["ngay"])
     if bai["chu_de"]:
-        tt += f" · {e(bai['chu_de'])}"
+        tt += " · " + ", ".join(e(c) for c in bai["chu_de"])
     tap = f'<div class="the-tap">Tập <em>{e(bai["tap"])}</em></div>' if bai["tap"] else ""
     return f"""<a class="the" href="{goc}bai/{bai['slug']}.html">
   {anh}
@@ -208,7 +331,7 @@ def trang_bai(bai, truoc, sau):
     goc = "../"
     tt = ngay_viet(bai["ngay"])
     if bai["chu_de"]:
-        tt += f' · <a href="{goc}chu-de/{slug(bai["chu_de"])}.html">{e(bai["chu_de"])}</a>'
+        tt += " · " + ", ".join(f'<a href="{goc}chu-de/{slug(c)}.html">{e(c)}</a>' for c in bai["chu_de"])
     if bai["tap"]:
         tt = (f'Trong tập <a href="{goc}tap/{slug(bai["tap"])}.html"><em>{e(bai["tap"])}</em></a>'
               f'<br>{tt}')
@@ -245,30 +368,83 @@ def ghi(duong_dan, noi_dung):
     duong_dan.write_text(noi_dung, encoding="utf-8")
 
 
+ANH = (".jpg", ".jpeg", ".png", ".webp")
+CANH_DAI_NHAT = 1400  # ảnh dài hơn số điểm ảnh này sẽ được thu nhỏ trên trang
+
+
+def chep_anh(nguon, dich):
+    """Chép thư mục ảnh sang docs/, thu nhỏ ảnh quá lớn (ảnh gốc giữ nguyên)."""
+    dich.mkdir(parents=True, exist_ok=True)
+    if not nguon.exists():
+        return
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        Image = None
+    for f in sorted(nguon.iterdir()):
+        if f.name.startswith(".") or not f.is_file():
+            continue
+        ra = dich / f.name
+        if Image and f.suffix.lower() in ANH and f.stat().st_size > 400_000:
+            try:
+                with Image.open(f) as im:
+                    if max(im.size) > CANH_DAI_NHAT:
+                        im = ImageOps.exif_transpose(im)
+                        im.thumbnail((CANH_DAI_NHAT, CANH_DAI_NHAT), Image.LANCZOS)
+                        if f.suffix.lower() in (".jpg", ".jpeg"):
+                            im.convert("RGB").save(ra, quality=85, optimize=True, progressive=True)
+                        else:
+                            im.save(ra, optimize=True)
+                        continue
+            except Exception as loi:
+                print(f"  (không thu nhỏ được {f.name}: {loi})")
+        shutil.copy(f, ra)
+
+
+def doc_ds_tap():
+    """tap-tho.yml: danh sách tập theo thứ tự hiện trên trang Thơ, kèm ảnh bìa."""
+    f = GOC / "tap-tho.yml"
+    if not f.exists():
+        return []
+    ds = doc_yaml(f.read_text(encoding="utf-8")) or []
+    return [{"ten": chuoi(t.get("ten")), "bia": ten_anh(t.get("bia"))}
+            for t in ds if isinstance(t, dict) and chuoi(t.get("ten"))]
+
+
 def main():
-    ds = [doc_bai(f) for f in sorted((GOC / "bai").glob("*.md"))]
+    ds = [doc_bai(f) for f in sorted((GOC / "bai").rglob("*.md"))]
+    trung = {}
+    for b in ds:
+        trung.setdefault(b["slug"], []).append(b["tieu_de"])
+    for k, v in trung.items():
+        if len(v) > 1:
+            raise SystemExit(f"Hai bài trùng tên file '{k}.md': {v}")
     ds.sort(key=lambda b: (b["ngay"], b["slug"]), reverse=True)
 
     if RA.exists():
         shutil.rmtree(RA)
     RA.mkdir()
     shutil.copy(GOC / "giao-dien" / "style.css", RA / "style.css")
-    shutil.copytree(GOC / "tranh", RA / "tranh")
-    (GOC / "tranh-tap").mkdir(exist_ok=True)
-    shutil.copytree(GOC / "tranh-tap", RA / "tranh-tap")
+    chep_anh(GOC / "tranh", RA / "tranh")
+    chep_anh(GOC / "tranh-tap", RA / "tranh-tap")
     (RA / ".nojekyll").touch()
 
-    tap = {}
+    ds_tap = doc_ds_tap()
+    tap = {t["ten"]: [] for t in ds_tap}  # thứ tự theo tap-tho.yml
     for b in ds:
         if b["tap"]:
             tap.setdefault(b["tap"], []).append(b)
+    tap = {t: n for t, n in tap.items() if n}  # tập chưa có bài thì chưa hiện
+    bia_tap = {t["ten"]: t["bia"] for t in ds_tap if t["bia"]}
     # Trang Thơ: chỉ hiện các tập thơ (ảnh bìa + số bài); bấm vào mới thấy bài
     the_tap = []
     for t, n in tap.items():
-        bia = next((f for f in sorted((GOC / "tranh-tap").glob(slug(t) + ".*"))
-                    if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")), None)
+        bia = bia_tap.get(t)
+        if not (bia and (GOC / "tranh-tap" / bia).exists()):
+            bia = next((f.name for f in sorted((GOC / "tranh-tap").glob(slug(t) + ".*"))
+                        if f.suffix.lower() in ANH), None)
         if bia:
-            anh = f'<div class="the-tranh"><img src="tranh-tap/{bia.name}" alt="Bìa tập {e(t)}" loading="lazy"></div>'
+            anh = f'<div class="the-tranh"><img src="tranh-tap/{e(bia)}" alt="Bìa tập {e(t)}" loading="lazy"></div>'
         else:
             anh = f'<div class="bia-tam"><span>{e(t)}</span></div>'
         the_tap.append(f"""<a class="the the-tap-tho" href="tap/{slug(t)}.html">
@@ -290,8 +466,8 @@ def main():
 
     chu_de = {}
     for b in ds:
-        if b["chu_de"]:
-            chu_de.setdefault(b["chu_de"], []).append(b)
+        for c in b["chu_de"]:
+            chu_de.setdefault(c, []).append(b)
     for ten, nhom in chu_de.items():
         ghi(RA / "chu-de" / f"{slug(ten)}.html",
             khung(ten, trang_luoi(nhom, f"Chủ đề: {ten}", "../"), "../"))
