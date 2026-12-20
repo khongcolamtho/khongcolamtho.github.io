@@ -3,8 +3,8 @@ tieu_de: Chân trời nào chẳng có chỗ bình minh
 ngay: 2022-03-18
 tap: Chân Trời Nào Chẳng Có Chỗ Bình Minh
 thu_tu: 24
+tranh: /tranh/chan-troi-nao-hoan-chinh.jpg
 ---
-
 Em muốn ôm ai đó thật lâu
 Đến hết cuốn mơ trên màn chiếu rộng
 Hai đứa mình, nằm giữa khoảng ngày trống
