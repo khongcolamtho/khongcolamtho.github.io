@@ -4,7 +4,6 @@ ngay: 2024-12-15
 tap: Học Người Cách Khóc Bình Yên
 thu_tu: 66
 ---
-
 Con đi triệu dấu trăm chân
 Rải quanh bể núi trong ngần ấy năm
 Chợt nay mới nhớ hạt mầm
@@ -20,9 +19,8 @@ Má đi đã triệu cánh đồng
 Ước mơ má đã hoá thành ra con”
 
 Nếu mà nhớ má cùng cơn
-Con về bỏ hết,
-má đừng…
-quánh đòn con nghen!
+Con về,
+má bỏ quánh đòn con nghen!
 Vỏ trăng rơi rụng bầu sen
 Con nằm má quạt, chong đèn à ơi
 
