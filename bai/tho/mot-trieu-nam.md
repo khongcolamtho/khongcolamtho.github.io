@@ -3,8 +3,8 @@ tieu_de: Một triệu năm
 ngay: 2024-12-14
 tap: Chân Trời Nào Chẳng Có Chỗ Bình Minh
 thu_tu: 25
+tranh: /tranh/mot-trieu-nam-hoan-chinh.jpg
 ---
-
 Ta sẽ nhớ người một triệu năm
 Cả khi mưa rơi từ mặt đất
 Một chiếc dù chật, hai vai rỗng
