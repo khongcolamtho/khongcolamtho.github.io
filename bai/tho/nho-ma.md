@@ -3,6 +3,7 @@ tieu_de: Nhớ má
 ngay: 2024-12-15
 tap: Học Người Cách Khóc Bình Yên
 thu_tu: 66
+tranh: /tranh/nho-ma.jpg
 ---
 Con đi triệu dấu trăm chân
 Rải quanh bể núi trong ngần ấy năm
