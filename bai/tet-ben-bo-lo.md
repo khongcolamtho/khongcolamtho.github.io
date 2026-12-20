@@ -7,7 +7,7 @@ tranh:
 loi_tua:
 ---
 
-”Đàn bà cái miệt Giòng này quen chuyện tiễn chồng đi, cũng quen cái chuyện “nhặt” mấy ổng về rồi!”- Má vừa nói, vừa ngòi chòm hỏm đơm củi vào cái bếp sặc khói.
+”Đàn bà cái miệt Giòng này quen chuyện tiễn chồng đi, cũng quen cái chuyện “nhặt” mấy ổng về rồi!”- Má vừa nói, vừa ngồi chòm hỏm đơm củi vào cái bếp sặc khói.
 Quê thằng Út Xửng hồi những năm hai ngàn cứ hễ Tết về là mấy giậu vạn thọ no nắng có dịp trưng trổ trước hàng ba mỗi nhà. Tiếng ghe máy nổ giòn giã chở đầy dưa hấu xuôi ngược trên dòng sông Cái, rộn rã tới nỗi đứng trong đìa còn nghe. Nhưng với nó, Tết năm ấy chỉ gói gọn trong mùi khói nhang trầm đượm và tiếng gió bấc lùa qua mấy kẽ vách lá rách tươm bên bờ sông Hậu.
 Nó nhớ miết cái giỗ đầu của cha nó, cũng chừng độ Tết. Năm trước, ổng nói đi chuyến cuối cho nhà có cái tết ấm, rồi đi miết, đi miết, không về!
 Cha nó chắc nịch cả người, đen rám như củ ấu, không nói cũng biết cả đời bám trụ với nghề chài lưới. Ổng đi hồi cuối chạp, hăm lăm Tết, lúc đó gió chướng thổi rát mặt, sóng bủa bờ lở, nhưng tuyệt nhiên không có sóng dữ. Người ta nói tai nạn, bị cái ghe bầu lớn húc, nghe đâu đang lúc ổng hì hục ráng vớt nốt mẻ lưới cuối cùng cho kịp chợ sớm. Giữa dòng sông Cái chợt rú lên hồi còi tàu điếng tai, dữ dội như con nước mùa lũ, gầm gừ như đang chực cáu xé thứ ánh sáng giả lả hửng lên ngoài cái rặng nước lớn. Dòng sóng bạc cuộn dòn dưới chân vịt, kéo ông lại, ở dưới đó luôn. Bỏ lay bỏ lắt trên bờ một người đàn bà gầy nhom, héo mòn và thằng con trai mới lên tám, mắt lúc nào cũng ầng ậc nước ngó ra bến đục mỗi ngày.
