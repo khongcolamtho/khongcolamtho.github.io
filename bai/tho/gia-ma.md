@@ -3,8 +3,8 @@ tieu_de: Giá mà
 ngay: 2024-08-05
 tap: Chân Trời Nào Chẳng Có Chỗ Bình Minh
 thu_tu: 26
+tranh: /tranh/11622.jpg
 ---
-
 Mình đi gói nhỏ thời xanh
 Để sau lại giở ra thành yêu đương
 Bạn thương,
