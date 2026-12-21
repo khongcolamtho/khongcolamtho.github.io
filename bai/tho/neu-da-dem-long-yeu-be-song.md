@@ -3,6 +3,7 @@ tieu_de: Nếu đã đem lòng yêu bể sóng
 ngay: 2022-05-01
 tap: Học Người Cách Khóc Bình Yên
 thu_tu: 68
+tranh: /tranh/11675.jpg
 ---
 …Sẽ rất là vui
 Nếu được chiều một ngụm gió,
@@ -24,7 +25,7 @@ Hơi đâu mà nhắc,
 mà bàn
 
 Ta không trách người nhỏ nhen
-Như chẳng mang tâm thế mọn hèn
+Nhưng cũng chẳng mang tâm thế mọn hèn
 Nếu đã đem lòng yêu bể sóng
 Thì trách gì nước rút mé cửa sông.
 
