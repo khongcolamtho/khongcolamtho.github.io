@@ -51,5 +51,5 @@ Cô nhúng khăn vô thau, vắt mạnh tới nỗi nước rỉ qua kẽ tay. R
 Câu chót, cô đã nhẩm trong đầu cả ngàn lần, tập dợt. Lúc mười tuổi, lúc mười lăm tuổi, lúc ba mươi tuổi, mỗi lần nghĩ về ba, cô chỉ có thể tưởng tượng cảnh gặp lại ổng, ổng sẽ quỳ xuống chấp tay van xin, và cô sẽ nói đúng ba chữ “đáng đời ông”. Giờ nói ra rồi, nó rớt xuống nền gạch, tưng lên hai ba cái, rồi rơi tọt vào khoảng không.
 Cô lau bàn tay, bàn tay ông vẫn to, vẫn chai, nhưng da bọc xương như cái găng tay ai phơi mà bỏ rục ngoài nắng. Kẽ móng tay đen sì đất. Cô cầm bàn tay đó lên, định lau cho xong, rồi buông xuống. Rồi cầm lên. Rồi buông xuống.
 Anh Hải ló vô: “Ca này ghi bia vô danh nghen Cúc. Chiều sư cô tụng kinh, mai đem đi thiêu.”
-Cúc mở miệng. Rồi ngậm lại.
-“Ừ. Vô danh.”
+Cúc mấp máy môi, vừa chỉ đủ cho ba cô nghe, như là ổng còn nghe được vậy.
+“Ừm, Vô danh.”
