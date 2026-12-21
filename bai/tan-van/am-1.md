@@ -2,13 +2,14 @@
 tieu_de: Ấm 1
 ngay: 2026-12-21
 chu_de: []
+tranh: /tranh/am-hoan-chinh.jpg
 loi_tua: >-
   "Cúc thương mấy đứa nhỏ, vì trời sinh con nít ra là khổ, biết mỗi khóc. Lớn
   chút xíu mới học cười. Đúng rồi, khóc là cái phận trời ban, còn vui là cách
-  con người học đối phó với mệnh trời."
+  con người  học đối phó với mệnh trời."
 ---
 Bốn giờ rưỡi, gà chưa kịp gáy, cả cái xóm chưa kịp dậy, sư cô còn chưa kịp thỉnh hồi chuông đầu, bếp than tổ ong ngoài phòng tẩm liệm đã đỏ rực, kêu tanh tách. 
-Cúc bắc nồi nước. Cái nồi nhôm móp vì mới làm rớt hôm qua, mém phỏng. Cô hơ tay trên mặt nước, khoan khoái cái cảm giác đợi hơi nước lòn qua kẽ tay, ấm như xiết vào. Người ta nhìn còn tưởng cô cẩn thận như bà má nấu nước tắm cho con nít. Cúc thương mấy đứa nhỏ, vì trời sinh con nít ra là khổ, biết mỗi khóc. Lớn chút xíu mới học cười. Đúng rồi, khóc là cái phận trời ban, còn vui là cách con người học đối phó với mệnh trời. Cô cũng thương cô, cái hồi con nít. 
+Cúc bắc nồi nước. Cái nồi nhôm móp vì mới làm rớt hôm qua, mém phỏng. Cô hơ tay trên mặt nước, khoan khoái cái cảm giác đợi hơi nước lòn qua kẽ tay, ấm như xiết vào. Người ta nhìn còn tưởng cô cẩn thận như bà má nấu nước tắm cho con nít. Cúc thương mấy đứa nhỏ, vì trời sinh con nít ra là khổ, biết mỗi khóc. Lớn chút xíu mới học cười. Đúng rồi, khóc là cái phận trời ban, còn vui là cách con người ta học đối phó với mệnh trời. Cô cũng thương cô, cái hồi con nít. 
 “Người chết biết lạnh nóng gì đâu mà cô ngồi nấu nước cực dậy.” – Thằng Lộc ngồi vắt vẻo trên chiếc xe cà tàng nó mượn tiền cô mua lại của bà Tư bán cơm, miệng chỏm chẻm ổ bánh mì không, nói vọng vô.
 Cúc nhấc cái nồi nước sôi sùng sục lên bằng hai tay để một bên, tí xác về thì vừa kịp ấm. Cô không thèm đáp lời thằng Lộc, chỉ cắm cúi làm cái việc mình cho là phải làm. Tắm thì phải tắm nước ấm, tắm nước lạnh bịnh. Mà kể cũng lạ, người sống thì cứ đinh ninh người chết không biết mô tê gì, còn người chết thì chưa có ai ngồi dậy cãi lại lần nào.
 Công việc biểu cô Cúc dậy sớm, mọi người nói cô Cúc dậy sớm, nhưng vẫn trễ hơn cái chết. Người ta không chết thì đâu đến tay cô.
