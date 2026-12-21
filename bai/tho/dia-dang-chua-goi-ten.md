@@ -3,8 +3,8 @@ tieu_de: Địa đàng chưa gọi tên
 ngay: 2023-11-30
 tap: Gửi cho bạn
 thu_tu: 77
+tranh: /tranh/11600.jpg
 ---
-
 Bạn ơi cây vẫn xanh
 Một ngày bạn không còn nữa
 Nắng vẫn trong lành
