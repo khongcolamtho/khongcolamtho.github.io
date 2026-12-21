@@ -3,8 +3,8 @@ tieu_de: Bạn sẽ được khóc lúc bão giông
 ngay: 2024-01-02
 tap: Gửi cho bạn
 thu_tu: 76
+tranh: /tranh/11598.jpg
 ---
-
 Mình mong chiếc bánh bạn mua
 Sẽ vì ngon hơn là vì rẻ
 Những vệt cười môi khô nứt nẻ
