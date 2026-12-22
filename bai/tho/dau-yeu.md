@@ -3,8 +3,8 @@ tieu_de: Dấu yêu
 ngay: 2023-03-11
 tap: Nếu Mà Đời Nhắc Mình Yêu
 thu_tu: 19
+tranh: /tranh/11681.jpg
 ---
-
 Gặp người vừa lúc mong manh
 Đêm sâu đặc quánh rã thành rạng đông.
 Con đường đã đỡ gai chông
