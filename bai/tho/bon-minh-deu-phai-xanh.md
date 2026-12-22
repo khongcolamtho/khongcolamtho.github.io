@@ -1,10 +1,10 @@
 ---
 tieu_de: Bọn mình đều phải xanh
-ngay: 
+ngay: 2024-11-21
 tap: Nếu Mà Đời Nhắc Mình Yêu
 thu_tu: 5
+tranh: /tranh/11684.jpg
 ---
-
 Còn gì ngọt ngào hơn
 Một ngụm đường thuốc đắng
 Một bọng nắng ráng chiều
