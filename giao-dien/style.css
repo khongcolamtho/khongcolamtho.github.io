@@ -527,3 +527,18 @@ a { color: inherit; }
   .tim.mo .tim-o:focus { display: block; width: 100%; font-size: 16px; }
   .tim.mo .tim-kq { width: 100%; }
 }
+
+/* lời tựa trên thẻ tản văn ở trang chủ, tối đa 7 dòng để thẻ không dài hơn thẻ thơ */
+.the-loi-tua {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vien);
+  font-size: 15px;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--muc-nhat);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+}

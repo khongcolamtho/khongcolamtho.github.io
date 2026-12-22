@@ -300,7 +300,7 @@ def hinh(thu_muc, anh, video, mo_ta, goc="", day_du=False):
     return f'<img src="{goc}{thu_muc}/{e(anh)}" alt="{e(mo_ta)}"{lazy}>'
 
 
-def the(bai, goc=""):
+def the(bai, goc="", kem_loi_tua=False):
     if bai["tranh"] or bai["video"]:
         anh = ('<div class="the-tranh">'
                + hinh("tranh", bai["tranh"], bai["video"], f"Tranh minh họa cho {bai['tieu_de']}", goc)
@@ -318,6 +318,10 @@ def the(bai, goc=""):
     if bai["chu_de"]:
         tt += " · " + ", ".join(e(c) for c in bai["chu_de"])
     tap = f'<div class="the-tap">Tập <em>{e(bai["tap"])}</em></div>' if bai["tap"] else ""
+    # trang chủ: thẻ tản văn (khung tranh thấp hơn thẻ thơ) có lời tựa dưới ngày cho đỡ trống
+    tua = ""
+    if kem_loi_tua and bai["loai"] == "tan-van" and bai["loi_tua"]:
+        tua = f'\n    <p class="the-loi-tua">{e(bai["loi_tua"])}</p>'
     return f"""<a class="the the-{bai['loai']}" href="{goc}bai/{bai['slug']}.html">
   {anh}
   <div class="the-noi-dung">
@@ -325,16 +329,16 @@ def the(bai, goc=""):
     <h2>{e(bai['tieu_de'])}</h2>
     {mo}
     {tap}
-    <div class="thong-tin">{tt}</div>
+    <div class="thong-tin">{tt}</div>{tua}
   </div>
 </a>"""
 
 
-def trang_luoi(ds, tieu_de_muc="", goc="", dau="", cuoi=""):
+def trang_luoi(ds, tieu_de_muc="", goc="", dau="", cuoi="", kem_loi_tua=False):
     muc = (f'<h1 class="tieu-de-muc">{e(tieu_de_muc)}</h1>' if tieu_de_muc else "") + dau
     if not ds:
         return f'<main class="khung">{muc}<p class="trong">Chưa có bài nào ở đây.</p></main>'
-    the_ds = "\n".join(the(b, goc) for b in ds)
+    the_ds = "\n".join(the(b, goc, kem_loi_tua) for b in ds)
     return f'<main class="khung">{muc}<div class="luoi">{the_ds}</div>{cuoi}</main>'
 
 
@@ -490,7 +494,7 @@ def main():
                  f'<div class="luoi luoi-tap">{"".join(the_tap)}</div></main>') if the_tap else trang_luoi([], "Thơ")
 
     xem_them = '<p class="xem-them"><a href="tho.html">Xem các tập thơ →</a></p>'
-    ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them)))
+    ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them, kem_loi_tua=True)))
     ghi(RA / "tho.html", khung("Thơ", trang_tho, dang_xem="tho"))
     ghi(RA / "tan-van.html", khung("Tản văn", trang_luoi([b for b in ds if b["loai"] == "tan-van"], "Tản văn"),
                                    dang_xem="tan-van"))
