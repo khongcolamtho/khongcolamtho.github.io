@@ -1,5 +1,5 @@
 ---
-tieu_de: Ấm 1
+tieu_de: Ấm
 ngay: 2026-12-21
 chu_de: []
 tranh: /tranh/am-hoan-chinh.jpg
