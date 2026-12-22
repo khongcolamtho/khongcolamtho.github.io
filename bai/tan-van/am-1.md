@@ -3,10 +3,8 @@ tieu_de: Ấm
 ngay: 2026-12-21
 chu_de: []
 tranh: /tranh/am-hoan-chinh.jpg
-loi_tua: >-
-  "Cúc thương mấy đứa nhỏ, vì trời sinh con nít ra là khổ, biết mỗi khóc. Lớn
-  chút xíu mới học cười. Đúng rồi, khóc là cái phận trời ban, còn vui là cách
-  con người  học đối phó với mệnh trời."
+loi_tua: |
+  Người ta nói đàn bà nói dối người khác, trước tiên là phải tự nói dối mình.
 ---
 Bốn giờ rưỡi, gà chưa kịp gáy, cả cái xóm chưa kịp dậy, sư cô còn chưa kịp thỉnh hồi chuông đầu, bếp than tổ ong ngoài phòng tẩm liệm đã đỏ rừng rực, kêu tanh tách.
 Cúc bắc nồi nước. Cái nồi nhôm móp vì mới làm rớt hôm qua, mém phỏng. Cô hơ tay trên mặt nước, đợi hơi nước lòn qua kẽ tay, ấm như xiết rồi cô mới nhúng lần là ngón tay vào kiểm tra, như mấy bà má kiểm tra nước tắm mấy đứa nhỏ. Cúc thương mấy đứa nhỏ, vì trời sinh con nít ra là khổ, biết mỗi khóc. Lớn chút xíu mới học cười. Đúng rồi, khóc là cái phận trời ban, còn vui là cách con người học đối phó với mệnh trời. Cô cũng thương cô, cái hồi con nít.
