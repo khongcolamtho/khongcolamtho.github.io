@@ -3,8 +3,8 @@ tieu_de: Tớ là rừng ôm cậu
 ngay: 2024-03-16
 tap: Nếu Mà Đời Nhắc Mình Yêu
 thu_tu: 4
+tranh: /tranh/11688.jpg
 ---
-
 Tớ là khu rừng nhỏ
 Cho cậu chơi ú oà
 Trốn kẻ đời xa lạ
