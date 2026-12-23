@@ -3,8 +3,8 @@ tieu_de: Đóa hoa đẹp nhất
 ngay: 2023-08-17
 tap: Chân Trời Nào Chẳng Có Chỗ Bình Minh
 thu_tu: 60
+tranh: /tranh/11713.jpg
 ---
-
 Anh à, em là chàng trai hạnh phúc nhất
 Vì được yêu
 cả trăm lần một phút
