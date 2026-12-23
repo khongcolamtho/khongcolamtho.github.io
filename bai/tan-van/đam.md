@@ -1,6 +1,7 @@
 ---
-tieu_de: "Đám "
+tieu_de: Đám cưới
 ngay: 2026-12-23
+chu_de: []
 tranh: /tranh/am-cuoi.jpeg
 loi_tua: >-
   Người ta chuẩn bị tinh thần cho cái chết từ lúc mới biết đến nó, nhưng chẳng
