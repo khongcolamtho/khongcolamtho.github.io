@@ -4,8 +4,8 @@ ngay: 2026-12-23
 chu_de: []
 tranh: /tranh/am-cuoi.jpeg
 loi_tua: >-
-  Người ta chuẩn bị tinh thần cho cái chết từ lúc mới biết đến nó, nhưng chẳng
-  ai chuẩn bị tinh thần để nghe tin mình phải chết.
+  "Cậu yêu Duy chết đi sống lại, mà con người thì không thể thật sự sống lại nếu
+  chết đi."
 trich: >-
   Người ta chuẩn bị tinh thần cho cái chết từ lúc mới biết đến nó, nhưng chẳng
   ai chuẩn bị tinh thần để nghe tin mình phải chết.
