@@ -1,5 +1,5 @@
 ---
-tieu_de: Tết bên bờ lở
+tieu_de: Tết
 ngay: 2026-12-10
 chu_de: []
 tranh: /tranh/tet-ben-bo-lo-hoan-chinh.jpg
