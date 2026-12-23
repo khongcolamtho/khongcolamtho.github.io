@@ -24,9 +24,7 @@ content:
     path: bai/tho
     format: yaml-frontmatter
     subfolders: false
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"  # tự đặt theo tên bài, người viết không phải điền
     create:
       label: Viết bài thơ mới
     view:
@@ -92,9 +90,7 @@ content:
     path: bai/tan-van
     format: yaml-frontmatter
     subfolders: false
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"  # tự đặt theo tên bài, người viết không phải điền
     create:
       label: Viết tản văn mới
     view:

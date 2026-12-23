@@ -203,7 +203,7 @@ def doc_bai(f):
     if isinstance(cd, str):
         cd = [x for x in (y.strip() for y in cd.split(",")) if x]
     bai = {
-        "slug": f.stem,
+        "slug": slug(f.stem) or f.stem,  # tên file tự đặt có thể còn chữ "đ"
         "tieu_de": chuoi(meta.get("tieu_de")) or f.stem,
         "loai": loai,
         "ngay": chuoi(meta.get("ngay"))[:10],
@@ -443,12 +443,17 @@ def doc_ds_tap():
 
 def main():
     ds = [doc_bai(f) for f in sorted((GOC / "bai").rglob("*.md"))]
-    trung = {}
-    for b in ds:
-        trung.setdefault(b["slug"], []).append(b["tieu_de"])
-    for k, v in trung.items():
-        if len(v) > 1:
-            raise SystemExit(f"Hai bài trùng tên file '{k}.md': {v}")
+    # hai bài trùng địa chỉ (vd: thơ và tản văn cùng tên): bài cũ giữ nguyên, bài mới thêm số
+    da_dung = {b["slug"] for b in ds}
+    da_gap = set()
+    for b in sorted(ds, key=lambda b: b["ngay"]):
+        if b["slug"] in da_gap:
+            n = 2
+            while f"{b['slug']}-{n}" in da_dung:
+                n += 1
+            b["slug"] = f"{b['slug']}-{n}"
+            da_dung.add(b["slug"])
+        da_gap.add(b["slug"])
     ds.sort(key=lambda b: (b["ngay"], b["slug"]), reverse=True)
 
     if RA.exists():
