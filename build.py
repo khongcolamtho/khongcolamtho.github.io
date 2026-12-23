@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tạo trang web "Linh tinh nhàu rũ trong lòng".
 
-Bài thơ nằm trong bai/tho/, tản văn trong bai/tan-van/. Mỗi bài là một file .md
+Bài thơ nằm trong bai/tho/, truyện ngắn trong bai/truyen-ngan/. Mỗi bài là một file .md
 (có thể sửa trực tiếp hoặc qua trang chỉnh sửa Pages CMS, cấu hình ở .pages.yml):
 
     ---
@@ -9,12 +9,12 @@ Bài thơ nằm trong bai/tho/, tản văn trong bai/tan-van/. Mỗi bài là m�
     ngay: 2026-12-20
     tap: Tên tập thơ    (chỉ cho thơ; bỏ trống = tập mặc định)
     thu_tu: 12          (tùy chọn: thứ tự trong tập)
-    chu_de: [Quê, Tết]  (chỉ cho tản văn; một hoặc nhiều chủ đề)
+    chu_de: [Quê, Tết]  (chỉ cho truyện ngắn; một hoặc nhiều chủ đề)
     ghi_chu: Lấy cảm hứng từ…  (tùy chọn: dòng nhỏ cuối bài)
     tranh: /tranh/ten-file.jpg  (ảnh hoặc GIF, có thể để trống)
     video: /tranh/ten-file.mp4  (tùy chọn: video ngắn hiện thay tranh)
-    loi_tua: Đôi dòng   (chỉ hiện ở tản văn)
-    trich: Câu trích    (tản văn: hiện trên thẻ khi bài không có tranh)
+    loi_tua: Đôi dòng   (chỉ hiện ở truyện ngắn)
+    trich: Câu trích    (truyện ngắn: hiện trên thẻ khi bài không có tranh)
     ---
 
     Nội dung bài. Với thơ, dòng trống = ngắt khổ.
@@ -43,8 +43,8 @@ TEN_TRANG = "Linh tinh nhàu rũ trong lòng"
 PHU_DE = "Mình là tân. và mình viết"
 CHU_KY = "tân."
 TAP_THO_MAC_DINH = "Bình yên mới khóc cho vừa bão giông"  # mọi bài thơ tự vào tập này
-TEN_LOAI = {"tho": "Thơ", "tan-van": "Tản văn"}
-TRANG_LOAI = {"tho": "tho.html", "tan-van": "tan-van.html"}
+TEN_LOAI = {"tho": "Thơ", "truyen-ngan": "Truyện ngắn"}
+TRANG_LOAI = {"tho": "tho.html", "truyen-ngan": "truyen-ngan.html"}
 
 FONT = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -199,6 +199,8 @@ def doc_bai(f):
         raise SystemExit(f"Thiếu phần --- đầu bài trong {f.name}")
     meta = doc_yaml(m.group(1)) or {}
     loai = f.parent.name if f.parent.name in TEN_LOAI else chuoi(meta.get("loai")) or "tho"
+    if "tan-van" in (f.parent.name, loai):
+        loai = "truyen-ngan"  # tên cũ của mục Truyện ngắn
     cd = meta.get("chu_de") or []
     if isinstance(cd, str):
         cd = [x for x in (y.strip() for y in cd.split(",")) if x]
@@ -218,7 +220,7 @@ def doc_bai(f):
         "than": m.group(2).strip("\n"),
     }
     if bai["loai"] not in TEN_LOAI:
-        raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'tan-van'")
+        raise SystemExit(f"{f.name}: loai phải là 'tho' hoặc 'truyen-ngan'")
     if bai["loai"] == "tho":
         bai["chu_de"] = []  # thơ chỉ hiện ngày, không hiện chủ đề
         bai["tap"] = bai["tap"] or TAP_THO_MAC_DINH
@@ -230,7 +232,7 @@ def doc_bai(f):
 
 
 def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
-    menu = [("index.html", "Bài viết mới nhất", ""), ("tho.html", "Thơ", "tho"), ("tan-van.html", "Tản văn", "tan-van")]
+    menu = [("index.html", "Bài viết mới nhất", ""), ("tho.html", "Thơ", "tho"), ("truyen-ngan.html", "Truyện ngắn", "truyen-ngan")]
     li = "".join(
         f'<li><a href="{goc}{h}"{" class=\"dang-xem\"" if k == dang_xem else ""}>{t}</a></li>'
         for h, t, k in menu
@@ -242,7 +244,7 @@ def khung(tieu_de, noi_dung, goc="", dang_xem="", mo_ta=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(tab)}</title>
-<meta name="description" content="{e(mo_ta or 'Thơ và tản văn của tân.')}">
+<meta name="description" content="{e(mo_ta or 'Thơ và truyện ngắn của tân.')}">
 <meta property="og:title" content="{e(tieu_de)}">
 <meta property="og:description" content="{e(mo_ta)}">
 {FONT}
@@ -318,9 +320,9 @@ def the(bai, goc="", kem_loi_tua=False):
     if bai["chu_de"]:
         tt += " · " + ", ".join(e(c) for c in bai["chu_de"])
     tap = f'<div class="the-tap">Tập <em>{e(bai["tap"])}</em></div>' if bai["tap"] else ""
-    # trang chủ: thẻ tản văn (khung tranh thấp hơn thẻ thơ) có lời tựa dưới ngày cho đỡ trống
+    # trang chủ: thẻ truyện ngắn (khung tranh thấp hơn thẻ thơ) có lời tựa dưới ngày cho đỡ trống
     tua = ""
-    if kem_loi_tua and bai["loai"] == "tan-van" and bai["loi_tua"]:
+    if kem_loi_tua and bai["loai"] == "truyen-ngan" and bai["loi_tua"]:
         tua = f'\n    <p class="the-loi-tua">{e(bai["loi_tua"])}</p>'
     return f"""<a class="the the-{bai['loai']}" href="{goc}bai/{bai['slug']}.html">
   {anh}
@@ -351,9 +353,9 @@ def than_tho(than):
     return f'<div class="tho">{"".join(out)}</div>'
 
 
-def than_tan_van(than):
+def than_truyen_ngan(than):
     doan = [d.strip() for d in than.splitlines() if d.strip()]
-    return '<div class="tan-van">' + "".join(f"<p>{e(d)}</p>" for d in doan) + "</div>"
+    return '<div class="truyen-ngan">' + "".join(f"<p>{e(d)}</p>" for d in doan) + "</div>"
 
 
 def trang_bai(bai, truoc, sau):
@@ -371,7 +373,7 @@ def trang_bai(bai, truoc, sau):
                  + "</figure>")
     loi_tua = f'<p class="loi-tua">{e(bai["loi_tua"])}</p>' if bai["loi_tua"] and bai["loai"] != "tho" else ""
     ghi_chu = f'<p class="ghi-chu">{e(bai["ghi_chu"])}</p>' if bai["ghi_chu"] else ""
-    than = than_tho(bai["than"]) if bai["loai"] == "tho" else than_tan_van(bai["than"])
+    than = than_tho(bai["than"]) if bai["loai"] == "tho" else than_truyen_ngan(bai["than"])
     nav = ""
     if truoc:
         nav += f'<a class="truoc" href="{truoc["slug"]}.html"><small>← Bài mới hơn</small>{e(truoc["tieu_de"])}</a>'
@@ -443,7 +445,7 @@ def doc_ds_tap():
 
 def main():
     ds = [doc_bai(f) for f in sorted((GOC / "bai").rglob("*.md"))]
-    # hai bài trùng địa chỉ (vd: thơ và tản văn cùng tên): bài cũ giữ nguyên, bài mới thêm số
+    # hai bài trùng địa chỉ (vd: thơ và truyện ngắn cùng tên): bài cũ giữ nguyên, bài mới thêm số
     da_dung = {b["slug"] for b in ds}
     da_gap = set()
     for b in sorted(ds, key=lambda b: b["ngay"]):
@@ -501,8 +503,13 @@ def main():
     xem_them = '<p class="xem-them"><a href="tho.html">Xem các tập thơ →</a></p>'
     ghi(RA / "index.html", khung(TEN_TRANG, trang_luoi(ds[:3], "Mới viết", cuoi=xem_them, kem_loi_tua=True)))
     ghi(RA / "tho.html", khung("Thơ", trang_tho, dang_xem="tho"))
-    ghi(RA / "tan-van.html", khung("Tản văn", trang_luoi([b for b in ds if b["loai"] == "tan-van"], "Tản văn"),
-                                   dang_xem="tan-van"))
+    ghi(RA / "truyen-ngan.html", khung("Truyện ngắn", trang_luoi([b for b in ds if b["loai"] == "truyen-ngan"], "Truyện ngắn"),
+                                   dang_xem="truyen-ngan"))
+    # địa chỉ cũ của mục này: chuyển sang trang mới để đường dẫn đã chia sẻ vẫn mở được
+    ghi(RA / "tan-van.html", '<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"><title>Truyện ngắn</title>'
+        '<meta http-equiv="refresh" content="0; url=truyen-ngan.html">'
+        '<link rel="canonical" href="truyen-ngan.html"></head>'
+        '<body><a href="truyen-ngan.html">Truyện ngắn</a></body></html>\n')
 
     chu_de = {}
     for b in ds:

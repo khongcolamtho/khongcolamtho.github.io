@@ -84,15 +84,15 @@ content:
         type: text
         required: true
 
-  - name: tan-van
-    label: Tản văn
+  - name: truyen-ngan
+    label: Truyện ngắn
     type: collection
-    path: bai/tan-van
+    path: bai/truyen-ngan
     format: yaml-frontmatter
     subfolders: false
     filename: "{primary}.md"  # tự đặt theo tên bài, người viết không phải điền
     create:
-      label: Viết tản văn mới
+      label: Viết truyện ngắn mới
     view:
       primary: tieu_de
       fields: [tieu_de, ngay, chu_de]

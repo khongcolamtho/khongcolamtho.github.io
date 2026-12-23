@@ -265,17 +265,17 @@ a { color: inherit; }
   white-space: pre-wrap;
 }
 
-/* Tản văn */
-.tan-van {
+/* Truyện ngắn */
+.truyen-ngan {
   margin: 48px 0 0;
   font-size: 18.5px;
   line-height: 1.9;
   text-align: justify;
   hyphens: none;
 }
-.tan-van p { margin: 0 0 1.1em; text-indent: 1.8em; }
-.tan-van p:first-child { text-indent: 0; }
-.tan-van p:first-child::first-letter {
+.truyen-ngan p { margin: 0 0 1.1em; text-indent: 1.8em; }
+.truyen-ngan p:first-child { text-indent: 0; }
+.truyen-ngan p:first-child::first-letter {
   float: left;
   font-size: 3.4em;
   line-height: .9;
@@ -323,7 +323,7 @@ a { color: inherit; }
   .dau-trang { padding-top: 40px; }
   .menu { gap: 18px; font-size: 13px; }
   .tho { font-size: 18px; }
-  .tan-van { font-size: 17.5px; text-align: left; }
+  .truyen-ngan { font-size: 17.5px; text-align: left; }
 }
 
 .trong {
@@ -435,9 +435,9 @@ a { color: inherit; }
 .the { min-width: 0; overflow: hidden; }
 .the-chu, .the-tranh, .bia-tam { width: 100%; min-width: 0; overflow: hidden; }
 
-/* thẻ tản văn: khung dọc 3:4 (tranh tản văn vẽ theo khổ 3:4) */
-.the-tan-van .the-tranh,
-.the-tan-van .the-chu { aspect-ratio: 3 / 4; }
+/* thẻ truyện ngắn: khung dọc 3:4 (tranh truyện ngắn vẽ theo khổ 3:4) */
+.the-truyen-ngan .the-tranh,
+.the-truyen-ngan .the-chu { aspect-ratio: 3 / 4; }
 
 /* ---------- Ô tìm kiếm (góc phải đầu trang) ---------- */
 .dau-trang { position: relative; }
@@ -528,7 +528,7 @@ a { color: inherit; }
   .tim.mo .tim-kq { width: 100%; }
 }
 
-/* lời tựa trên thẻ tản văn ở trang chủ, tối đa 7 dòng để thẻ không dài hơn thẻ thơ */
+/* lời tựa trên thẻ truyện ngắn ở trang chủ, tối đa 7 dòng để thẻ không dài hơn thẻ thơ */
 .the-loi-tua {
   margin: 12px 0 0;
   padding-top: 12px;
