@@ -4,9 +4,10 @@ ngay: 2026-12-25
 chu_de: []
 tranh: /tranh/am-cuoi.jpeg
 loi_tua: >-
-  ...từng xe ba gác chở cả cái Gò Lức vàng um băng băng trên đường lên Sài Gòn
-  cho kịp chợ hoa. Lành thấy Vĩnh ngồi trên những thùng xe ngộp nắng đó, đang ké
-  một chuyến cuối cùng trở về nơi có người anh thương cả đời ngắn ngủi.
+  Vĩnh mất giáp Tết, khi từng xe ba gác chở cả cái Gò Lức vàng um băng băng trên
+  đường lên Sài Gòn cho kịp chợ hoa. Lành thấy Vĩnh ngồi trên những thùng xe
+  ngộp nắng đó, đang ké một chuyến cuối cùng trở về nơi có người anh thương cả
+  đời ngắn ngủi.
 ---
 PHẦN 2: LÀNH
 
